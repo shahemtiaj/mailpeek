@@ -3,720 +3,111 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https: http:; media-src 'self' blob: data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'self' blob: data:">
-<title>MailPeek: open any email file</title>
-<meta name="claude:search" content="MailPeek is a private mail viewer that opens email files of any format (.eml, .msg, .emlx, .mbox, .mht, winmail.dat) in a realistic three-pane mailbox like Apple Mail or Gmail. Drop files to get mailboxes, conversations, search filters and a reading pane with HTML emails, invites and attachments. Also called an email file viewer, EML reader or MSG viewer.">
-<meta name="description" content="Open any email file (.eml, .msg, .emlx, .mbox, .mht, winmail.dat) in a clean, private mailbox right in your browser. Nothing is uploaded.">
-<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1c1c1e" media="(prefers-color-scheme: dark)">
-<link rel="manifest" href="manifest.webmanifest">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>MailPeek: open any email file (.eml, .msg, .pst, .mbox) in your browser</title>
+<meta name="description" content="Free, private email file viewer. Open .eml, .msg, .pst, .ost, .olm, .mbox, Maildir, winmail.dat, archives and more in a real mailbox, right in your browser. Nothing is uploaded.">
+<link rel="canonical" href="https://shahemtiaj.github.io/mailpeek/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MailPeek: open any email file (.eml, .msg, .pst, .mbox) in your browser">
+<meta property="og:description" content="Free, private email file viewer. Open .eml, .msg, .pst, .ost, .olm, .mbox, Maildir, winmail.dat, archives and more in a real mailbox, right in your browser. Nothing is uploaded.">
+<meta property="og:url" content="https://shahemtiaj.github.io/mailpeek/">
+<meta property="og:image" content="https://shahemtiaj.github.io/mailpeek/docs/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
-<meta property="og:title" content="MailPeek">
-<meta property="og:description" content="Open .eml, .msg, .mbox, winmail.dat and more in a private mailbox, right in your browser.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1c1c1e);--side:light-dark(#f2f2f7,#242426);--line:light-dark(#e3e3e8,#38383b);--ink:light-dark(#1c1c1e,#f2f2f7);--mute:light-dark(#6e6e73,#9a9aa0);--acc:light-dark(#0a6cff,#3b8cff);--soft:light-dark(#eaf2ff,#1d2d47);--hov:light-dark(#f2f2f5,#2c2c2f);--card:light-dark(#fff,#2a2a2d)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,Inter,"Segoe UI",system-ui,sans-serif;overflow:hidden}
-button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.av{width:var(--s);height:var(--s);border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:600;font-size:calc(var(--s)*.38);flex:none}
-.btn{height:38px;padding:0 14px;border-radius:10px;border:0;background:var(--acc);color:#fff;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none}
-.btn.alt{background:var(--hov);color:var(--ink)}
-.ib{width:38px;height:38px;border-radius:9px;border:0;background:none;display:inline-grid;place-items:center;color:var(--mute)}
-.ib:hover{background:var(--hov);color:var(--ink)}.ib[aria-pressed=true]{color:var(--acc)}
-.app{display:grid;grid-template-columns:232px var(--lw,380px) minmax(0,1fr);height:100vh;height:100dvh}
-[hidden]{display:none!important}
-kbd{font:12px ui-monospace,Menlo,monospace;background:var(--hov);border:1px solid var(--line);border-radius:5px;padding:1px 6px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
-<div class="app">
-
-<style>
-.side{background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:14px 10px;overflow:auto}
-.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 14px;font-weight:700;font-size:17px}
-.logo{width:30px;height:30px;border-radius:8px;background:var(--acc);display:grid;place-items:center;color:#fff}
-.open{display:flex;gap:8px;margin:0 4px 8px}.open .btn:first-child{flex:1}
-.sec{font-size:12px;font-weight:600;color:var(--mute);padding:16px 10px 4px}
-.fold{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:0 10px;height:38px;border-radius:8px;text-align:left}
-.fold>span:not(.av){flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.fold b{font-weight:500;color:var(--mute);font-size:13px}
-.fold:hover{background:var(--hov)}.fold.on{background:color-mix(in srgb,var(--acc) 15%,transparent)}
-.fold>.i{color:var(--acc)}
-.foot{margin-top:auto;font-size:12.5px;color:var(--mute);padding:14px 10px 2px;line-height:1.45}
-.foot button{background:none;border:0;color:var(--acc);padding:8px 0 0;font-size:13px;font-weight:500;display:block}
-.cred{display:flex;gap:12px;flex-wrap:wrap;padding:12px 10px 2px;font-size:12px;color:var(--mute)}
-.cred a,.cred button{color:var(--mute);background:none;border:0;padding:0;font-size:12px;text-decoration:none}
-.cred a:hover,.cred button:hover{color:var(--acc)}
-</style>
-<aside class="side" id="side">
-  <div class="brand"><span class="logo"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 7 8.5-7"/></svg></span>MailPeek</div>
-  <div class="open">
-    <button class="btn" id="oF"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Open files</button>
-    <button class="btn alt" id="oD" aria-label="Open a folder of email files" title="Open a folder"><svg class="i" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></button>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="logo" href="./"><img src="icons/icon-192.png" alt="" width="30" height="30">MailPeek</a>
+  <nav class="nav" id="nav" aria-label="Main"><a href="formats.html">Formats</a><a href="faq.html">FAQ</a><a href="privacy.html">Privacy</a><a href="https://github.com/shahemtiaj/mailpeek" rel=noopener>GitHub</a></nav>
+  <a class="btn sm" href="app.html">Open MailPeek</a>
+  <button class="menu" id="menuB" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap">
+  <h1>Open any email file.<br><span>Right in your browser.</span></h1>
+  <p class="lead">MailPeek turns .eml, .msg, .pst, .mbox and 30 more formats into a clean, searchable mailbox. Nothing is uploaded, ever.</p>
+  <div class="cta"><a class="btn" href="app.html">Open MailPeek</a><a class="btn ghost" href="formats.html">See all formats</a></div>
+  <ul class="facts"><li>Free</li><li>Open source</li><li>No sign-up</li><li>Works offline</li></ul>
+  <div class="shot">
+    <div class="win"><div class="bar"><i></i><i></i><i></i><span>shahemtiaj.github.io/mailpeek</span></div>
+      <picture><source srcset="docs/hero-dark.webp" media="(prefers-color-scheme: dark)"><img src="docs/hero-light.webp" width="2880" height="1760" alt="MailPeek showing an inbox with conversations, date headers and an open email"></picture></div>
+    <picture class="phone"><source srcset="docs/phone-dark.webp" media="(prefers-color-scheme: dark)"><img src="docs/phone-light.webp" width="780" height="1600" alt="MailPeek on a phone"></picture>
   </div>
-  <nav id="nav"></nav>
-  <div class="sec" id="dirH" hidden>Folders</div>
-  <nav id="dirs"></nav>
-  <div class="sec" id="pplH">People</div>
-  <nav id="ppl"></nav>
-  <div class="foot" id="foot"></div>
-  <div class="cred"><button id="setB">Settings</button><button id="helpB">Shortcuts</button><a href="https://github.com/shahemtiaj/mailpeek" target="_blank" rel="noopener">GitHub</a><a href="https://shahemtiaj.com" target="_blank" rel="noopener">by Shah Emtiaj</a></div>
-</aside>
-<div class="scrim" id="scrim"></div>
+</div></section>
 
-<style>
-.mid{display:flex;flex-direction:column;border-right:1px solid var(--line);background:var(--bg);overflow:hidden;position:relative}
-.split{position:absolute;top:0;right:-4px;width:8px;height:100%;cursor:col-resize;z-index:5}
-.split:hover,.split.on{background:color-mix(in srgb,var(--acc) 30%,transparent)}
-.mh{padding:12px 14px 10px;display:grid;gap:10px;border-bottom:1px solid var(--line)}
-.mt{display:flex;align-items:center;gap:4px}
-.mt div{flex:1}.mt h2{margin:0;font-size:22px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
-.mt p{margin:0;font-size:12.5px;color:var(--mute)}
-.menu-b{display:none!important}
-.search{position:relative}
-.search input{width:100%;height:38px;border-radius:10px;border:0;background:var(--hov);padding:0 12px 0 36px;font:inherit;font-size:16px;color:inherit}
-.search .i{position:absolute;left:11px;top:10px;color:var(--mute)}
-#list{flex:1;overflow:auto;padding:6px}
-.row{display:flex;gap:10px;padding:10px 10px 11px 4px;border-radius:10px;position:relative;cursor:default}
-.row+.row::before{content:'';position:absolute;top:0;left:63px;right:10px;border-top:1px solid var(--line)}
-.row.sel::before,.row.sel+.row::before,.row:hover::before,.row:hover+.row::before{display:none}
-.row:hover{background:var(--hov)}
-.row.sel{background:var(--acc);color:#fff}
-.dot{width:9px;height:9px;border-radius:50%;margin-top:14px;flex:none}
-.row.un .dot{background:var(--acc)}.row.sel.un .dot{background:#fff}
-.rb{flex:1}.r1,.r2{display:flex;gap:6px;align-items:center}
-.who{flex:1;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.row.un .who,.row.un .sub{font-weight:650}
-time{font-size:12.5px;color:var(--mute);flex:none;white-space:nowrap}
-.sub{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
-.r2 .i{width:14px;height:14px;color:var(--mute)}
-.sn{font-size:13.5px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.4;margin-top:1px}
-.row.sel time,.row.sel .sn,.row.sel .r2 .i{color:rgba(255,255,255,.88)}
-.sf{fill:#f5b400;stroke:#f5b400}.row.sel .sf{fill:#fff;stroke:#fff}
-#list{position:relative}.vl{position:relative}
-#list .row{position:absolute;left:6px;right:6px;height:var(--rh);overflow:hidden}
-.hd{position:absolute;left:6px;right:6px;height:34px;padding:13px 10px 0;font-size:12.5px;font-weight:600;color:var(--mute)}
-.hd+.row::before{display:none}
-.ck{display:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--line);flex:none;margin:9px 2px 0 4px}
-#list .row .ck{display:none}body.picking #list .row .ck{display:block}body.picking #list .row .dot{display:none}
-.row.pick{background:color-mix(in srgb,var(--acc) 14%,transparent)}.row.pick .ck{border-color:var(--acc);background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 12 4 4 8-8' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center/14px no-repeat}
-.bulk{display:flex;align-items:center;gap:4px;padding:8px 10px;border-top:1px solid var(--line);background:var(--side);flex-wrap:wrap}
-.bulk b{font-size:13.5px;padding-left:4px}.bulk button{border:0;background:var(--bg);border-radius:8px;padding:7px 10px;font-size:13px;font-weight:500;min-height:34px;display:inline-grid;place-items:center}
-.bulk button:disabled{opacity:.4}.bulk button[data-b=del]{color:#d33}
-.menu{position:absolute;right:14px;top:52px;z-index:20;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.16);padding:6px;min-width:210px;display:grid}
-.menu button{border:0;background:none;text-align:left;padding:9px 12px;border-radius:8px;font-size:14px}.menu button:hover{background:var(--hov)}.menu hr{border:0;border-top:1px solid var(--line);margin:4px 6px}
-.mh{position:relative}
-.prog{height:3px;border-radius:3px;background:var(--hov);overflow:hidden}.prog i{display:block;height:100%;width:3%;background:var(--acc);transition:width .2s}
-.lnks{display:flex;gap:14px;flex-wrap:wrap}
-.hops{margin-top:12px;background:var(--side);border-radius:12px;padding:12px}
-.hh{font-size:13px;font-weight:600;margin-bottom:8px}
-.hop{display:grid;grid-template-columns:22px minmax(0,1fr) auto 64px 90px;gap:10px;align-items:center;font-size:13px;padding:5px 0;border-top:1px solid var(--line)}
-.hn{width:22px;height:22px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:11.5px;font-weight:600;color:var(--mute)}
-.hb{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hb small{color:var(--mute);margin-left:6px}.ht{text-align:right;color:var(--mute);font-variant-numeric:tabular-nums}
-.hbar{height:6px;border-radius:6px;background:var(--bg);overflow:hidden}.hbar i{display:block;height:100%;background:var(--acc);border-radius:6px}.hop.slow .hbar i{background:#e5484d}.hop.slow .ht{color:#e5484d;font-weight:600}
-@media(max-width:600px){.hop{grid-template-columns:22px minmax(0,1fr) 56px}.hw,.hbar{display:none}}
-.zl{width:min(720px,100%)}
-.pdfw{padding:0;overflow:hidden}.pdfv{width:100%;height:78vh;border:0;display:block}
-.xt{margin-top:14px}.xt summary{cursor:pointer;color:var(--acc);font-size:14px;font-weight:500;margin-bottom:10px}.zl .btn{margin-bottom:10px}
-.none{color:var(--mute);text-align:center;padding:48px 20px;font-size:14px;line-height:1.6}
-.cnt{font-size:11.5px;font-weight:600;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:0 5px;flex:none}.row.sel .cnt{color:#fff;border-color:rgba(255,255,255,.5)}
-mark{background:color-mix(in srgb,#ffd54a 55%,transparent);color:inherit;border-radius:3px}.row.sel mark{background:rgba(255,255,255,.3)}
-.qh{display:none;gap:6px;flex-wrap:wrap}.mh:focus-within .qh{display:flex}
-.qh button{border:1px solid var(--line);background:var(--bg);border-radius:8px;font-size:12.5px;padding:4px 9px;color:var(--mute)}.qh button:hover{color:var(--acc);border-color:var(--acc)}
-body[data-density=compact] #list .av{display:none}body[data-density=compact] .row{padding:7px 10px 8px 4px}body[data-density=compact] .dot{margin-top:7px}body[data-density=compact] .row+.row::before{left:22px}
-body[data-lines="0"] .sn{display:none}body[data-lines="1"] .sn{-webkit-line-clamp:1}
-</style>
-<section class="mid">
-  <div class="mh">
-    <div class="mt">
-      <button class="ib menu-b" id="menuB" aria-label="Show mailboxes"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-      <div><h2 id="ttl">Inbox</h2><p id="cnt"></p></div>
-      <button class="ib" id="sortB" title="Newest first" aria-label="Change sort order"><svg class="i" viewBox="0 0 24 24"><path d="M7 4v16m0 0-3-3m3 3 3-3M14 6h6M14 11h4M14 16h2"/></svg></button>
-      <button class="ib" id="moreB" title="More" aria-label="More list actions" aria-haspopup="true"><svg class="i" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="19" cy="12" r="1.3" fill="currentColor"/></svg></button>
-      <div class="menu" id="menu" role="menu" hidden><button data-m="select" role="menuitem">Select messages</button><button data-m="all" role="menuitem">Select all</button><button data-m="readall" role="menuitem">Mark all as read</button><hr><button data-m="csv" role="menuitem">Export list as CSV</button><button data-m="zip" role="menuitem">Save list as .zip</button></div>
-    </div>
-    <label class="search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><input id="q" type="search" placeholder="Search (try from: or has:attachment)" aria-label="Search messages" autocomplete="off"></label>
-    <div class="prog" id="prog" hidden><i></i></div>
-    <div class="qh" id="qh" aria-label="Search filters"><button>has:attachment</button><button>is:unread</button><button>is:starred</button><button>has:invite</button><button>from:</button><button>after:</button></div>
+<section class="band center"><div class="wrap">
+  <h2 class="h2">35+ formats. One mailbox.</h2>
+  <p class="sub">Single emails, whole Outlook mailboxes, Gmail exports, Linux mail folders and archives. Drop them in together and they all appear side by side.</p>
+  <div class="chips"><span class="k">.eml</span><span class="k">.msg</span><span class="k">.pst</span><span class="k">.ost</span><span class="k">.olm</span><span class="k">.mbox</span><span class="">.emlx</span><span class="">Maildir</span><span class="">.mht</span><span class="">.mhtml</span><span class="">.mime</span><span class="">.rfc822</span><span class="">winmail.dat</span><span class="">.zip</span><span class="">.7z</span><span class="">.rar</span><span class="">.tar.gz</span><span class="">.tgz</span><span class="">.gz</span><span class="">.uue</span><span class="">.pdf</span><span class="">.html</span><span class="">.txt</span><span class="">.csv</span><span class="">.json</span><span class="">.xml</span><span class="">.mboxrd</span><span class="">.mboxcl2</span><span class="">.mbx</span><span class="">.mim</span><span class="">.mboxo</span><span class="">.mboxcl</span><span class="">.tar</span><span class="">.htm</span><span class="">.mdir</span></div>
+  <p style="margin-top:28px"><a href="formats.html">Where each format comes from →</a></p>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <h2 class="h2">Three steps. No install.</h2>
+  <p class="sub">Works on Mac, Windows, Linux, Chromebook and Android in any modern browser.</p>
+  <div class="steps">
+    <div class="step"><b>1</b><h3>Drop your files</h3><p>Single emails, a folder, a .pst, or a .zip of everything. Drag them anywhere on the page.</p></div>
+    <div class="step"><b>2</b><h3>Read them in your browser</h3><p>MailPeek unpacks and reads them on your device. Even 10,000 emails take about two seconds.</p></div>
+    <div class="step"><b>3</b><h3>Browse, search, save</h3><p>Conversations, folders, attachments and filters like <code>from:</code> or <code>has:attachment</code>. Save any email as .eml or .zip.</p></div>
   </div>
-  <div id="list" role="listbox" aria-label="Messages" aria-multiselectable="true"></div>
-  <div class="bulk" id="bulk" hidden><b id="bulkN"></b><span class="grow"></span><button data-b="all">All</button><button data-b="read">Read</button><button data-b="unread">Unread</button><button data-b="star">Star</button><button data-b="zip">.zip</button><button data-b="csv">CSV</button><button data-b="del">Remove</button><button data-b="x" aria-label="Clear selection"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-  <div class="split" id="split" role="separator" aria-orientation="vertical" aria-label="Resize message list" tabindex="0"></div>
-</section>
+</div></section>
 
-<style>
-.read{display:flex;flex-direction:column;background:var(--bg);overflow:hidden}
-.rtool{display:flex;align-items:center;gap:2px;padding:7px 12px;border-bottom:1px solid var(--line);min-height:53px}
-.grow{flex:1}.back{display:none!important}
-.rsc{flex:1;overflow:auto}
-.msg{max-width:900px;margin:0 auto;padding:24px 28px 56px}
-.msg h1{font-size:24px;line-height:1.25;margin:0 0 18px;font-weight:700;letter-spacing:-.01em;overflow-wrap:anywhere}
-.meta{display:flex;gap:12px;align-items:flex-start;padding-bottom:16px;border-bottom:1px solid var(--line)}
-.mw{flex:1}.fl b{font-weight:600}.em{color:var(--mute);font-size:13.5px;overflow-wrap:anywhere}
-.pl{font-size:13.5px;color:var(--mute);margin-top:2px}.pl i{font-style:normal;color:var(--ink)}
-.atts{display:flex;flex-wrap:wrap;gap:8px;padding:14px 0;border-bottom:1px solid var(--line)}
-.att{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:7px 14px 7px 7px;text-align:left;max-width:290px}
-.att:hover{border-color:var(--acc)}
-.att b{display:block;font-weight:500;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.att small{color:var(--mute);font-size:12px}
-.fi{width:38px;height:38px;border-radius:8px;display:grid;place-items:center;color:#fff;font-size:10px;font-weight:700;flex:none;background:var(--c);overflow:hidden}
-.fi{position:relative}.fi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#eee}
-.body{padding-top:18px}
-.tc{color:var(--mute);font-size:13.5px;margin:-12px 0 16px}
-.mc{display:block;border:1px solid transparent;border-radius:14px;margin:0 -14px 10px;padding:14px}
-.msg>.mc:only-of-type{border:0;padding:0;margin:0}
-.msg .mc+.mc,.msg .mc:has(+.mc){border-color:var(--line)}.mc.cur{border-color:color-mix(in srgb,var(--acc) 45%,var(--line))!important}
-.mc.shut{display:flex;align-items:center;gap:10px;width:calc(100% + 28px);background:var(--card);text-align:left;border-color:var(--line)}
-.mc.shut:hover{border-color:var(--acc)}.mc.shut .who{font-weight:600;flex:none;max-width:30%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sn1{flex:1;color:var(--mute);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lnk{background:none;border:0;padding:0;color:var(--acc);font-size:13px;font-weight:500;margin-top:4px}
-.det{width:100%;border-collapse:collapse;font-size:13.5px;margin:12px 0 2px;background:var(--side);border-radius:12px;overflow:hidden}
-.det th{text-align:left;font-weight:500;color:var(--mute);padding:7px 12px;width:110px;vertical-align:top;white-space:nowrap}.det td{padding:7px 12px 7px 0;overflow-wrap:anywhere}
-.pill{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--hov);color:var(--mute);vertical-align:1px}
-.pill.ok{background:light-dark(#e3f5ea,#173a27);color:light-dark(#18794e,#6fd39b)}.pill.bad{background:light-dark(#fde8e8,#45191b);color:light-dark(#c4272d,#ff8a8f)}
-.card{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:14px;background:var(--card)}
-.cal{width:56px;flex:none;border-radius:12px;overflow:hidden;text-align:center;border:1px solid var(--line);background:var(--bg)}
-.cal b{display:block;background:#e5484d;color:#fff;font-size:11.5px;padding:3px 0;text-transform:uppercase}.cal span{display:block;font-size:24px;font-weight:600;padding:3px 0 5px}
-.cb{flex:1}.ct{font-weight:600;font-size:16px;margin-bottom:4px}.cm{font-size:13.5px;color:var(--mute);line-height:1.5}
-.warn{display:flex;gap:10px;align-items:flex-start;background:light-dark(#fff4e5,#3a2a12);color:light-dark(#8a4b00,#ffc477);border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:13.5px}
-.warn[hidden]{display:none}.warn .i{margin-top:1px}
-.zipb .fi{font-size:9.5px}
-.seg{display:inline-flex;flex-wrap:wrap;background:var(--hov);border-radius:10px;padding:3px;gap:2px}
-.seg button{border:0;background:none;border-radius:8px;padding:7px 12px;font-size:13.5px}.seg button[aria-checked=true]{background:var(--bg);box-shadow:0 1px 3px rgba(0,0,0,.12);font-weight:600}
-.set{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 18px;align-items:center;width:min(560px,100%)}.set>span{font-size:14px;font-weight:500}
-@media(max-width:600px){.set{grid-template-columns:minmax(0,1fr);gap:6px}.set>span{margin-top:10px}}
-.kh{width:min(420px,100%);margin:20px 0 10px;font-size:14px}
-.lbb{align-content:start}.lbb .pdf{width:min(880px,100%);height:72vh;border:0;border-radius:8px;background:#fff}.pdfn{color:var(--mute);font-size:12.5px;margin:8px 0 0}
-.lbb .card{width:min(520px,100%);margin:0 0 14px}
-.paper{background:#fff;border-radius:12px;padding:12px}
-.paper iframe{width:100%;border:0;display:block;min-height:80px;background:#fff}
-.plain{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}
-.plain .q{color:var(--mute);border-left:3px solid var(--line);padding-left:10px;display:block}
-.plain a,.pl a{color:var(--acc)}
-pre.src{font:12.5px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--side);padding:16px;border-radius:12px;margin:0}
-.note{font-size:13px;background:var(--soft);padding:8px 8px 8px 12px;border-radius:10px;margin-bottom:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.note span{flex:1;min-width:180px}.note button{border:0;background:var(--bg);color:var(--acc);font-weight:600;font-size:13px;padding:6px 10px;border-radius:8px}
-.sep{width:1px;height:22px;background:var(--line);margin:0 6px}
-.lbh a.btn{height:34px;font-size:14px}
-.keys{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;align-items:center;font-size:14px;width:min(420px,100%)}
-.empty{flex:1;display:grid;place-items:center;text-align:center;padding:32px 24px;overflow:auto}
-.empty svg.art{width:min(300px,70%);height:auto;display:block;margin:0 auto 18px}
-.empty h3{font-size:24px;margin:0 0 6px;letter-spacing:-.01em}
-.empty p{color:var(--mute);margin:0 auto 18px;max-width:380px}
-.empty .row2{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
-</style>
-<main class="read" id="read" aria-live="polite"></main>
-</div>
+<section class="band"><div class="wrap">
+  <h2 class="h2">A real mail app, not a file preview.</h2>
+  <p class="sub">Everything you expect from Apple Mail or Gmail, pointed at your own files.</p>
+  <div class="feats">
+    <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/><path d="M8 3h8"/></svg><h3>Every format</h3><p>Outlook .pst, .ost, .olm and .msg, Apple Mail, Gmail Takeout, Maildir, archives, even printed PDFs and CSV exports.</p></div>
+    <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><h3>Private by design</h3><p>Files are read on your device and never sent anywhere. No accounts, no tracking, no cookies.</p></div>
+    <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg><h3>Fast with huge mailboxes</h3><p>A background reader and a smart list keep things smooth with tens of thousands of emails.</p></div>
+    <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="16" r="3"/></svg><h3>Conversations and search</h3><p>Replies grouped into threads, folders, people, date headers and search filters with highlights.</p></div>
+    <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg><h3>Security checks</h3><p>SPF, DKIM and DMARC results, the full delivery path, and warnings on links that lie about where they go.</p></div>
+    <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M5 19h14"/></svg><h3>Install it, use it offline</h3><p>Add it to your dock or home screen. On Android, share an email from WhatsApp or Gmail straight in.</p></div>
+  </div>
+</div></section>
 
-<style>
-.drop{position:fixed;inset:12px;border:2px dashed var(--acc);border-radius:20px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(6px);display:none;place-items:center;z-index:50;font-size:20px;font-weight:600;color:var(--acc);pointer-events:none}
-body.dragging .drop{display:grid}
-.lb{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;z-index:60;padding:20px;place-items:center}
-.lb.on{display:grid}
-.lbc{background:var(--bg);border-radius:16px;width:min(960px,100%);max-height:100%;display:flex;flex-direction:column;overflow:hidden}
-.lbh{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 18px;border-bottom:1px solid var(--line)}
-.lbh b{flex:1;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lbh small{color:var(--mute)}
-.lbb{overflow:auto;padding:16px;display:grid;place-items:center}
-.lbb img{max-width:100%;max-height:75vh;background:repeating-conic-gradient(#ddd 0 25%,#fff 0 50%) 0 0/16px 16px}
-.lbb pre{width:100%;margin:0;font:13px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
-.lbb audio,.lbb video{max-width:100%}
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);background:#1c1c1e;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:.2s;z-index:70;display:flex;gap:14px;align-items:center;pointer-events:none;max-width:calc(100% - 32px)}
-.toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
-body.picking .toast{bottom:84px}@media(max-width:600px){body.picking .toast{bottom:120px}}
-.toast button{background:none;border:0;color:#7db6ff;font-weight:600;padding:4px}
-.scrim{display:none}
-@media(max-width:1100px){.app{grid-template-columns:200px 330px minmax(0,1fr)}}
-@media(max-width:860px){
- .app{grid-template-columns:minmax(0,1fr)}
- .side{position:fixed;inset:0 auto 0 0;width:280px;z-index:40;transform:translateX(-105%);transition:transform .2s;box-shadow:0 0 40px rgba(0,0,0,.25)}
- body.menu .side{transform:none}
- body.menu .scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.3);z-index:35}
- .menu-b,.back{display:inline-grid!important}
- .read{display:none}body.reading .read{display:flex}body.reading .mid{display:none}
- .rtool{overflow-x:auto;padding:7px 6px}.rtool .ib{flex:none}#tPrev,#tNext,.rtool .sep{display:none}
- .msg{padding:18px 16px 44px}.msg h1{font-size:21px}.meta{flex-wrap:wrap}.meta time{width:100%;padding-left:56px}
-}
-</style>
-<div class="drop">Drop email files, folders or a .zip of emails</div>
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Attachment preview"><div class="lbc"><div class="lbh"><b id="lbT"></b><small id="lbS"></small><a class="btn alt" id="lbSave" href="#" download>Save</a><button class="ib" id="lbX" aria-label="Close preview"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="lbb" id="lbB"></div></div></div>
-<div class="toast" id="toast"><span id="tT"></span><button id="tU" hidden>Undo</button></div>
-<input type="file" id="fi" multiple hidden>
-<input type="file" id="fd" webkitdirectory multiple hidden>
+<section class="band privacy"><div class="wrap">
+  <h2 class="h2">Your emails never leave your device.</h2>
+  <p class="sub">Most "online viewers" upload your files to their server. MailPeek can't: there is no server, just a page that runs in your browser.</p>
+  <div class="pgrid">
+    <div><b>0</b><p>files uploaded. Reading happens on your computer or phone.</p></div>
+    <div><b>0</b><p>trackers, analytics or ads. No cookies, no third-party scripts or fonts.</p></div>
+    <div><b>100%</b><p>open source. <a href="https://github.com/shahemtiaj/mailpeek">Read every line</a> on GitHub.</p></div>
+  </div>
+</div></section>
 
-<script src="parser.js"></script>
-<script>
-{
-const $=s=>document.querySelector(s);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const LS={get:(k,d)=>{try{return JSON.parse(localStorage.getItem('eml.'+k))??d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem('eml.'+k,JSON.stringify(v))}catch(e){}}};
-const S={msgs:[],sel:null,folder:'inbox',q:'',sort:-1,src:false,open:new Set(),det:new Set(),multi:new Set(),anchor:null,selMode:false};
-const CFG=Object.assign({theme:'system',conv:true,groups:true,density:'comfortable',lines:2,remote:'ask'},LS.get('cfg',{}));
-let themed=false;
-const applyCfg=()=>{const r=document.documentElement;if(CFG.theme!=='system'){r.dataset.theme=CFG.theme;themed=true}else if(themed){r.removeAttribute('data-theme');themed=false}document.body.dataset.density=CFG.density;document.body.dataset.lines=CFG.lines};
-const small=()=>innerWidth<=860;
-const hget=(h,n)=>((h&&h.L||[]).find(x=>x[0]===n)||[])[1];
+<section class="band"><div class="wrap">
+  <h2 class="h2">Made for the moment you're stuck.</h2>
+  <p class="sub">Someone sent a file your phone can't open. Your old Outlook is gone. You need one email from a 10-year archive.</p>
+  <div class="uses">
+    <div class="use"><h3>"I can't open this attachment"</h3><p>An .eml, .msg or winmail.dat from a client or a forwarded message. Open it in seconds, attachments included.</p></div>
+    <div class="use"><h3>Leaving Outlook</h3><p>Browse an old .pst, .ost or .olm without installing Outlook, and save the emails you need as standard .eml.</p></div>
+    <div class="use"><h3>Digging through archives</h3><p>Search a Gmail Takeout .mbox or a server backup by sender, date, attachment or text.</p></div>
+    <div class="use"><h3>Checking a suspicious email</h3><p>See who really sent it, whether it passed sender checks, and which links are hiding their destination.</p></div>
+  </div>
+</div></section>
 
-function inviteCard(a){
-  const{method,ev}=ics(dec(a.bytes,a.charset));if(!ev.SUMMARY&&!ev.DTSTART)return'';
-  const s=icsDate(ev.DTSTART),e=icsDate(ev.DTEND),d=s?.d;
-  const day=d?d.toLocaleDateString([],{weekday:'long',month:'long',day:'numeric',year:'numeric'}):'';
-  const tm=s&&!s.all?d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+(e&&!e.all?' – '+e.d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}):'')+(s.tz?' ('+s.tz.replace(/_/g,' ')+')':''):'All day';
-  const st=method==='CANCEL'||/CANCELLED/i.test(ev.STATUS?.v||'')?'<span class="pill bad">Cancelled</span>':method==='REPLY'?'<span class="pill">Reply</span>':'<span class="pill ok">Invitation</span>';
-  return`<div class="card inv"><div class="cal" aria-hidden="true"><b>${d?esc(d.toLocaleDateString([],{month:'short'})):''}</b><span>${d?d.getDate():'?'}</span></div><div class="cb"><div class="ct">${esc(ev.SUMMARY?.v||'Event')} ${st}</div>
-<div class="cm">${esc(day)}<br>${esc(tm)}</div>${ev.LOCATION?.v?`<div class="cm">${esc(ev.LOCATION.v)}</div>`:''}
-${ev.ORGANIZER?`<div class="cm">Organiser: ${esc(cn(ev.ORGANIZER))}</div>`:''}${ev.att.length?`<div class="cm">${ev.att.length} invited: ${esc(ev.att.slice(0,4).map(cn).join(', '))}${ev.att.length>4?'…':''}</div>`:''}</div></div>`}
-function contactCard(a){const t=dec(a.bytes,a.charset).replace(/\r?\n[ \t]/g,'');const g=k=>[...t.matchAll(new RegExp('^'+k+'(?:;[^:]*)?:(.*)$','gim'))].map(m=>m[1].replace(/\\([,;\\])/g,'$1').trim()).filter(Boolean);
-  const fn=g('FN')[0]||g('N')[0]?.split(';').filter(Boolean).reverse().join(' ')||'Contact';
-  return`<div class="card"><span class="av" style="--c:${PAL[hash(fn)%PAL.length]};--s:44px">${esc(ini({name:fn}))}</span><div class="cb"><div class="ct">${esc(fn)}</div>${g('ORG').concat(g('TITLE')).map(x=>`<div class="cm">${esc(x.replace(/;/g,' '))}</div>`).join('')}${g('EMAIL').map(x=>`<div class="cm">${esc(x)}</div>`).join('')}${g('TEL').map(x=>`<div class="cm">${esc(x)}</div>`).join('')}</div></div>`}
-/* =================== storage =================== */
-let db=null;
-const idb=()=>new Promise(r=>{try{const q=indexedDB.open('mailpeek',1);q.onupgradeneeded=()=>q.result.createObjectStore('m',{keyPath:'id'});q.onsuccess=()=>r(db=q.result);q.onerror=()=>r(null)}catch(e){r(null)}});
-const put=m=>{try{if(db&&!m.sample&&m.buf)db.transaction('m','readwrite').objectStore('m').put({id:m.id,name:m.name,buf:m.buf,unread:m.unread,starred:m.starred,added:m.added})}catch(e){}};
-const rec=m=>({id:m.id,name:m.name,buf:m.buf,unread:m.unread,starred:m.starred,added:m.added});
-const putAll=ms=>{try{if(!db)return;const st=db.transaction('m','readwrite').objectStore('m');ms.forEach(m=>{if(!m.sample&&m.buf)st.put(rec(m))})}catch(e){}};
-const del=id=>{try{db&&db.transaction('m','readwrite').objectStore('m').delete(id)}catch(e){}};
-const all=()=>new Promise(r=>{try{if(!db)return r([]);const q=db.transaction('m').objectStore('m').getAll();q.onsuccess=()=>r(q.result||[]);q.onerror=()=>r([])}catch(e){r([])}});
-
-/* =================== helpers =================== */
-const IC={
- inbox:'<svg class="i" viewBox="0 0 24 24"><path d="M3 13h5l1.5 3h5l1.5-3h5M5.5 5h13l2.5 8v6H3v-6z"/></svg>',
- unread:'<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>',
- star:'<svg class="i" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>',
- starF:'<svg class="i sf" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>',
- clip:'<svg class="i" viewBox="0 0 24 24"><path d="m20.5 11.5-8.4 8.4a5 5 0 0 1-7.1-7.1l8.8-8.8a3.4 3.4 0 0 1 4.8 4.8l-8.8 8.8a1.7 1.7 0 0 1-2.4-2.4l8-8"/></svg>',
- cal:'<svg class="i" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>',
- src:'<svg class="i" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg>',
- trash:'<svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>',
- back:'<svg class="i" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>',
- reply:'<svg class="i" viewBox="0 0 24 24"><path d="M10 7 4 12l6 5M4 12h10a6 6 0 0 1 6 6v1"/></svg>',
- fwd:'<svg class="i" viewBox="0 0 24 24"><path d="m14 7 6 5-6 5M20 12H10a6 6 0 0 0-6 6v1"/></svg>',
- print:'<svg class="i" viewBox="0 0 24 24"><path d="M7 9V4h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v6H7z"/></svg>',
- save:'<svg class="i" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14"/></svg>',
- up:'<svg class="i" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg>',
- down:'<svg class="i" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>',
- shield:'<svg class="i" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/></svg>'};
-const PAL=['#4f7fd9','#d9734a','#3f9e80','#a466c9','#c9962f','#cf5b78','#3d93b0','#6f7b9e'];
-const hash=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)};
-const ini=a=>{const p=(a.name||a.email||'?').replace(/["'()]/g,'').trim().split(/[\s@._-]+/).filter(Boolean);return((p[0]||'?')[0]+(p.length>1&&a.name?p[1][0]:'')).toUpperCase()};
-const av=(a,s)=>`<span class="av" style="--c:${PAL[hash((a.email||a.name||'').toLowerCase())%PAL.length]};--s:${s}px" aria-hidden="true">${esc(ini(a))}</span>`;
-const nm=a=>a.name||a.email||'Unknown sender';
-const size=n=>n<1024?n+' B':n<1048576?(n/1024).toFixed(n<10240?1:0)+' KB':(n/1048576).toFixed(1)+' MB';
-const ext=a=>(a.name.match(/\.([a-z0-9]{1,5})$/i)||[,a.type.split('/')[1]||'file'])[1].slice(0,4).toUpperCase();
-const isImg=a=>/^image\//.test(a.type)||/\.(png|jpe?g|gif|webp|svg|bmp)$/i.test(a.name);
-const isPdf=a=>/pdf/i.test(a.type)||/\.pdf$/i.test(a.name);
-const isTxt=a=>/^text\/|json|xml|csv|calendar|vcard/.test(a.type)||/\.(txt|csv|json|md|ics|vcf|log|xml|html?)$/i.test(a.name);
-const url=a=>a.url||(a.url=URL.createObjectURL(new Blob([a.bytes],{type:/\.svg$/i.test(a.name)?'image/svg+xml':(a.type||'application/octet-stream')})));
-const FC={PDF:'#d14b3f',DOC:'#3c6fd1',DOCX:'#3c6fd1',XLS:'#2f8f5b',XLSX:'#2f8f5b',CSV:'#2f8f5b',PPT:'#d0672f',PPTX:'#d0672f',ZIP:'#8a7a5c',EML:'#0a6cff',MSG:'#0a6cff',ICS:'#c9532f',VCF:'#3f9e80',TXT:'#6f7b9e'};
-const fileIcon=a=>isImg(a)&&a.size>200?`<span class="fi" style="--c:${FC[ext(a)]||'#7a7f8c'}">${esc(ext(a))}<img src="${url(a)}" alt="" onerror="this.remove()"></span>`:`<span class="fi" style="--c:${FC[ext(a)]||'#7a7f8c'}">${esc(ext(a))}</span>`;
-const files=m=>m.atts.filter(a=>!(a.cid&&m.html&&m.html.includes('cid:'+a.cid)));
-const short=d=>{if(!d)return'';const n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate()),day=864e5;
-  if(d>=t)return d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});if(d>=t-day)return'Yesterday';if(d>=t-6*day)return d.toLocaleDateString([],{weekday:'long'});
-  if(d.getFullYear()===n.getFullYear())return d.toLocaleDateString([],{month:'short',day:'numeric'});return d.toLocaleDateString([],{year:'numeric',month:'short',day:'numeric'})};
-const full=d=>d?d.toLocaleString([],{weekday:'short',year:'numeric',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'No date';
-const linkify=s=>s.replace(/(https?:\/\/[^\s<]+[^\s<.,;:!?)\]'"])/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');
-const imgOk=new Set(),trusted=new Set(LS.get('trusted',[]));
-const fname=s=>(s||'message').replace(/[\\/:*?"<>|#&'\u0000-\u001f]+/g,' ').replace(/\s+/g,' ').trim().slice(0,80)||'message';
-const save=(blob,name)=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}catch(e){toast("This viewer can't save files")}};
-const quote=m=>{const t=(m.text||m.snip||'').trim();return`\n\nOn ${full(m.date)}, ${nm(m.from)} wrote:\n`+t.split(/\r?\n/).slice(0,60).map(l=>'> '+l).join('\n')};
-const mailto=(to,sub,body)=>'mailto:'+encodeURIComponent(to)+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body.slice(0,1800));
-let tt;const toast=(msg,undo)=>{$('#tT').textContent=msg;const u=$('#tU');u.hidden=!undo;u.onclick=()=>{undo();$('#toast').classList.remove('on')};$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),undo?6000:3200)};
-const tick=()=>new Promise(r=>setTimeout(r));
-const ns=s=>(s||'').replace(/^\s*((re|fw|fwd|aw|sv|wg|tr|rv|antw)(\[\d+\])?\s*:\s*)+/i,'').trim();
-
-/* zip (store) */
-const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
-const crc32=u=>{let c=~0;for(let i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return~c>>>0};
-function zip(list){const enc=new TextEncoder(),out=[],cen=[],used=new Set();let off=0;
-  for(const f of list){let n=f.name,k=1;while(used.has(n))n=f.name.replace(/(\.[^.]*)?$/,x=>` (${++k})${x}`);used.add(n);const nb=enc.encode(n),c=crc32(f.bytes),sz=f.bytes.length;
-    const l=new DataView(new ArrayBuffer(30));l.setUint32(0,0x04034b50,true);l.setUint16(4,20,true);l.setUint16(6,0x800,true);l.setUint16(12,33,true);l.setUint32(14,c,true);l.setUint32(18,sz,true);l.setUint32(22,sz,true);l.setUint16(26,nb.length,true);out.push(l.buffer,nb,f.bytes);
-    const h=new DataView(new ArrayBuffer(46));h.setUint32(0,0x02014b50,true);h.setUint16(4,20,true);h.setUint16(6,20,true);h.setUint16(8,0x800,true);h.setUint16(14,33,true);h.setUint32(16,c,true);h.setUint32(20,sz,true);h.setUint32(24,sz,true);h.setUint16(28,nb.length,true);h.setUint32(42,off,true);cen.push(h.buffer,nb);off+=30+nb.length+sz}
-  const cs=cen.reduce((a,b)=>a+b.byteLength,0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,list.length,true);e.setUint16(10,list.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
-  return new Blob([...out,...cen,e.buffer],{type:'application/zip'})}
-
-/* =================== search =================== */
-function qparse(q){const o={t:[],f:[]};q.replace(/(-?)([a-z]+):("[^"]*"|\S+)|(-?)("[^"]*"|\S+)/gi,(all,n1,k,v,n2,w)=>{if(k)o.f.push([k.toLowerCase(),v.replace(/"/g,'').toLowerCase(),!!n1]);else o.t.push([w.replace(/"/g,'').toLowerCase(),!!n2]);return''});return o}
-const sz=s=>{const m=s.match(/^([\d.]+)\s*(k|kb|m|mb|g|gb)?$/i);return m?m[1]*({k:1024,kb:1024,m:1048576,mb:1048576,g:1073741824,gb:1073741824}[(m[2]||'').toLowerCase()]||1):0};
-const ymd=s=>{const m=s.match(/^(\d{4})-(\d\d?)(?:-(\d\d?))?$/);return m?new Date(+m[1],m[2]-1,+(m[3]||1)):new Date(s)};
-const hay=m=>m.hay||(m.hay=[m.subject,m.from.name,m.from.email,...m.to.map(a=>a.name+' '+a.email),...m.cc.map(a=>a.name+' '+a.email),m.snip,m.text||'',m.atts.map(a=>a.name).join(' ')].join(' ').toLowerCase());
-const ppl=l=>l.map(a=>(a.name+' '+a.email).toLowerCase()).join(' ');
-function test(m,[k,v]){switch(k){
-  case'from':return ppl([m.from]).includes(v);case'to':case'cc':return ppl([...m.to,...m.cc,...m.bcc]).includes(v);case'subject':return m.subject.toLowerCase().includes(v);
-  case'has':return/^attach/.test(v)?files(m).length>0:v==='image'||v==='images'?m.atts.some(isImg):v==='pdf'?m.atts.some(isPdf):v==='invite'||v==='calendar'?m.atts.some(isIcs):v==='link'||v==='links'?/https?:\/\//i.test(m.html||m.text||''):v==='star'?m.starred:false;
-  case'is':return v==='unread'?m.unread:v==='read'?!m.unread:v==='starred'?m.starred:v==='outlook'?m.ext==='msg':v==='newsletter'||v==='list'?!!(hget(m.h,'list-unsubscribe')||hget(m.h,'list-id')):false;
-  case'filename':case'file':return m.atts.some(a=>a.name.toLowerCase().includes(v));
-  case'before':return!!m.date&&m.date<ymd(v);case'after':case'since':return!!m.date&&m.date>=ymd(v);
-  case'larger':return(m.buf?.byteLength||0)>sz(v);case'smaller':return(m.buf?.byteLength||0)<sz(v);
-  default:return hay(m).includes(k+':'+v)}}
-let QT=[];
-const hl=s=>{s=esc(s);if(!QT.length)return s;return s.replace(new RegExp('('+QT.map(t=>escR(esc(t))).join('|')+')','gi'),'<mark>$1</mark>')};
-
-/* =================== views =================== */
-const F=[['inbox','Inbox',()=>true,IC.inbox],['unread','Unread',m=>m.unread,IC.unread],['starred','Starred',m=>m.starred,IC.star],['atts','Attachments',m=>files(m).length>0,IC.clip],['invites','Invitations',m=>m.atts.some(isIcs),IC.cal]];
-const fdef=()=>F.find(f=>f[0]===S.folder);
-const inDir=(m,d)=>m.folder===d||m.folder.startsWith(d+'/');
-const cur=()=>S.msgs.find(m=>m.id===S.sel);
-function view(){
-  const f=fdef()?.[2]||(S.folder.startsWith('d:')?(m=>inDir(m,S.folder.slice(2))):(m=>(m.from.email||m.from.name).toLowerCase()===S.folder.slice(2)));
-  const q=qparse(S.q.trim());QT=q.t.filter(t=>!t[1]&&t[0].length>1).map(t=>t[0]);
-  return S.msgs.filter(f).filter(m=>q.f.every(x=>test(m,x)!==x[2])&&q.t.every(([t,neg])=>hay(m).includes(t)!==neg)).sort((a,b)=>S.sort*((a.date||0)-(b.date||0)))}
-let TM=new Map();
-function threads(list){
-  const P=new Map(),add=x=>{if(!P.has(x))P.set(x,x)},find=x=>{while(P.get(x)!==x){P.set(x,P.get(P.get(x)));x=P.get(x)}return x},uni=(a,b)=>{a=find(a);b=find(b);if(a!==b)P.set(a,b)};
-  const bySub={};
-  for(const m of list){const k='m:'+m.id;add(k);if(m.mid){add('i:'+m.mid);uni(k,'i:'+m.mid)}for(const r of m.refs){add('i:'+r);uni(k,'i:'+r)}
-    const s=ns(m.subject).toLowerCase();if(s.length>3){(bySub[s]=bySub[s]||[]).push(m);if(m.refs.length||s!==m.subject.trim().toLowerCase()){add('s:'+s);uni(k,'s:'+s)}}}
-  for(const s in bySub)if(P.has('s:'+s))bySub[s].forEach(m=>uni('m:'+m.id,'s:'+s));
-  const G=new Map();for(const m of list){const r=find('m:'+m.id);if(!G.has(r))G.set(r,[]);G.get(r).push(m)}
-  return[...G.values()].map(ms=>ms.sort((a,b)=>(a.date||0)-(b.date||0)))}
-const recalc=()=>{TM=new Map();for(const t of threads(S.msgs))for(const m of t)TM.set(m.id,t)};
-function side(){
-  const c=f=>S.msgs.filter(f).length;
-  $('#nav').innerHTML=F.map(([k,l,f,ic])=>{const n=k==='inbox'?c(m=>m.unread):c(f);if(k==='invites'&&!n)return'';return`<button class="fold${S.folder===k?' on':''}" data-f="${k}">${ic}<span>${l}</span><b>${n||''}</b></button>`}).join('');
-  const P={};S.msgs.forEach(m=>{const k=(m.from.email||m.from.name).toLowerCase();if(!k||(m.ext==='dat'&&!m.from.email))return;(P[k]=P[k]||{a:m.from,n:0}).n++});
-  const top=Object.entries(P).sort((a,b)=>b[1].n-a[1].n).slice(0,7);
-  const D={};S.msgs.forEach(m=>{if(!m.folder)return;const parts=m.folder.split('/');for(let i=1;i<=parts.length;i++){const k=parts.slice(0,i).join('/');D[k]=(D[k]||0)+1}});
-  const dk=Object.keys(D).sort((a,b)=>a.localeCompare(b)).slice(0,60);$('#dirH').hidden=!dk.length;
-  $('#dirs').innerHTML=dk.map(k=>{const lv=k.split('/').length-1;return`<button class="fold${S.folder==='d:'+k?' on':''}" data-f="d:${esc(k)}" style="padding-left:${10+lv*14}px"><svg class="i" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>${esc(k.split('/').pop())}</span><b>${D[k]}</b></button>`}).join('');
-  $('#pplH').hidden=!top.length;
-  $('#ppl').innerHTML=top.map(([k,v])=>`<button class="fold${S.folder==='p:'+k?' on':''}" data-f="p:${esc(k)}">${av(v.a,22)}<span>${esc(nm(v.a))}</span><b>${v.n}</b></button>`).join('');
-  const smp=S.msgs.some(m=>m.sample);
-  $('#foot').innerHTML=(smp?'These are sample messages. Open your own email files and they replace them.':S.msgs.length?`${S.msgs.length} message${S.msgs.length>1?'s':''}, kept only in this browser.`:'Your files never leave this browser.')+(S.msgs.length?`<button id="clr">${smp?'Clear samples':'Clear mailbox'}</button>`:'')}
-function rows(){const v=view();if(!CFG.conv)return v.map(m=>({m,ms:[m]}));
-  const g=new Map();for(const m of v){const t=TM.get(m.id)||[m],k=t[0].id;if(!g.has(k))g.set(k,[]);g.get(k).push(m)}
-  return[...g.values()].map(ms=>{ms.sort((a,b)=>(a.date||0)-(b.date||0));return{m:ms[ms.length-1],ms}}).sort((a,b)=>S.sort*((a.m.date||0)-(b.m.date||0)))}
-const RH=()=>CFG.density==='compact'?[54,74,96][CFG.lines]:[64,84,104][CFG.lines];
-const VL={items:[],tops:[],ms:new Map(),order:[],rh:100};
-let GN=null;const grp=d=>{if(!d)return'No date';const n=GN||(GN=new Date()),t=+new Date(n.getFullYear(),n.getMonth(),n.getDate()),day=864e5,x=+d;
-  if(x>=t)return'Today';if(x>=t-day)return'Yesterday';const wk=t-((new Date(t).getDay()+6)%7)*day;if(x>=wk)return'This week';if(x>=wk-7*day)return'Last week';
-  if(d.getFullYear()===n.getFullYear()&&d.getMonth()===n.getMonth())return'Earlier this month';const k=d.getFullYear()*12+d.getMonth();return MON[k]||(MON[k]=MFMT.format(d))};
-const MON={},MFMT=new Intl.DateTimeFormat([],{month:'long',year:'numeric'});
-function rowHtml(r,top,sel){const{m,ms}=r,un=ms.some(x=>x.unread),pk=S.multi.has(m.id),names=[...new Set(ms.map(x=>(x.from.name||x.from.email||'').split(/[\s@]/)[0]).reverse())].slice(0,3).join(', ');
-  return`<div class="row${sel?' sel':''}${un?' un':''}${pk?' pick':''}" style="top:${top}px" data-id="${esc(m.id)}" role="option" aria-selected="${sel||pk}">
-<span class="ck" aria-hidden="true"></span><span class="dot"></span>${av(m.from,38)}<div class="rb"><div class="r1"><span class="who">${hl(ms.length>1?names:nm(m.from))}</span>${ms.length>1?`<span class="cnt">${ms.length}</span>`:''}<time>${esc(short(m.date))}</time></div>
-<div class="r2"><span class="sub">${hl(m.subject||'(no subject)')}</span>${ms.some(x=>x.atts.some(isIcs))?IC.cal:''}${ms.some(x=>files(x).length)?IC.clip:''}${ms.some(x=>x.starred)?IC.starF:''}</div><div class="sn">${hl(m.snip||'No preview available')}</div></div></div>`}
-function draw(){const L=$('#list'),V=$('#vl');if(!V)return;const top=L.scrollTop-400,bot=L.scrollTop+L.clientHeight+400;
-  let lo=0,hi=VL.tops.length-1,s=0;while(lo<=hi){const mid=(lo+hi)>>1;if(VL.tops[mid]<=top){s=mid;lo=mid+1}else hi=mid-1}
-  let h='';for(let i=s;i<VL.items.length&&VL.tops[i]<bot;i++){const it=VL.items[i];h+=it.g!=null?`<div class="hd" style="top:${VL.tops[i]}px">${esc(it.g)}</div>`:rowHtml(it.r,VL.tops[i],it.sel)}
-  V.innerHTML=h}
-let rq=0;const redraw=()=>{if(!rq)rq=requestAnimationFrame(()=>{rq=0;draw()})};
-function list(keep){
-  const R=rows(),f=fdef(),u=R.filter(r=>r.ms.some(m=>m.unread)).length;
-  $('#ttl').textContent=f?f[1]:S.folder.startsWith('d:')?S.folder.slice(2).split('/').pop():nm(S.msgs.find(m=>(m.from.email||m.from.name).toLowerCase()===S.folder.slice(2))?.from||{});
-  $('#cnt').textContent=`${R.length.toLocaleString()} ${CFG.conv?'conversation':'message'}${R.length===1?'':'s'}${u?` · ${u.toLocaleString()} unread`:''}`;
-  const selT=new Set(S.sel&&CFG.conv?(TM.get(S.sel)||[]).map(m=>m.id):[S.sel]),rh=VL.rh=RH();
-  GN=new Date();VL.items=[];VL.tops=[];VL.ms=new Map();VL.order=[];let y=6,last=null,si=-1;
-  for(const r of R){if(CFG.groups){const g=grp(r.m.date);if(g!==last){VL.items.push({g});VL.tops.push(y);y+=34;last=g}}
-    const sel=r.ms.some(x=>selT.has(x.id));if(sel&&si<0)si=VL.items.length;VL.items.push({r,sel});VL.tops.push(y);y+=rh;VL.ms.set(r.m.id,r.ms);VL.order.push(r.m.id)}
-  const L=$('#list');L.style.setProperty('--rh',rh+'px');
-  if(!R.length){L.innerHTML=`<div class="none">${S.q?'No messages match “'+esc(S.q)+'”.<br><small>Try <b>from:</b>name, <b>has:attachment</b> or <b>is:unread</b></small>':S.msgs.length?'No messages here.':'No messages yet. Open email files to fill your mailbox.'}</div>`;return}
-  let V=$('#vl');if(!V){L.innerHTML='<div class="vl" id="vl"></div>';V=$('#vl')}V.style.height=(y+6)+'px';
-  if(!keep&&si>=0){const t=VL.tops[si];if(t<L.scrollTop||t+rh>L.scrollTop+L.clientHeight)L.scrollTop=Math.max(0,t-L.clientHeight/3)}
-  draw()}
-const ART=`<svg class="art" viewBox="0 0 300 200" aria-hidden="true"><rect x="40" y="62" width="220" height="124" rx="14" fill="color-mix(in srgb,var(--acc) 18%,var(--bg))"/><rect x="70" y="20" width="160" height="120" rx="10" fill="var(--card)" stroke="var(--line)" stroke-width="2"/><rect x="88" y="40" width="70" height="8" rx="4" fill="var(--acc)"/><rect x="88" y="58" width="124" height="6" rx="3" fill="var(--line)"/><rect x="88" y="72" width="110" height="6" rx="3" fill="var(--line)"/><rect x="88" y="86" width="118" height="6" rx="3" fill="var(--line)"/><path d="M40 92 150 150 260 92V172a14 14 0 0 1-14 14H54a14 14 0 0 1-14-14z" fill="var(--acc)"/><path d="M40 186 128 128M260 186 172 128" stroke="color-mix(in srgb,#000 18%,var(--acc))" stroke-width="2"/></svg>`;
-const authOf=h=>{const a=(h.L||[]).filter(x=>x[0]==='authentication-results').map(x=>x[1]).slice(0,1).join(';');const r={};for(const k of['spf','dkim','dmarc']){const m=a.match(new RegExp('\\b'+k+'\\s*=\\s*(\\w+)','i'));if(m)r[k]=m[1].toLowerCase()}return r};
-const dom=s=>(s.match(/@([^>\s;]+)/)||[])[1]||'';
-const dur=x=>x<1?'<1s':x<60?Math.round(x)+'s':x<3600?Math.round(x/60)+' min':x<86400?(x/3600).toFixed(1)+' h':(x/86400).toFixed(1)+' days';
-function hops(h){return(h.L||[]).filter(x=>x[0]==='received').map(x=>x[1]).reverse().map(r=>{const p=r.split(';'),d=new Date(p[p.length-1].trim().replace(/\s*\([^)]*\)\s*$/,''));
-  return{from:(r.match(/\bfrom\s+([^\s;()]+)/i)||[])[1]||'',by:(r.match(/\bby\s+([^\s;()]+)/i)||[])[1]||'',w:(r.match(/\bwith\s+([A-Z0-9]+)/i)||[])[1]||'',tls:/\bESMTPS|\bESMTPSA|\bTLS/i.test(r),d:p.length>1&&!isNaN(d)?d:null}})}
-function hopsHtml(m){const H=hops(m.h);if(!H.length)return'';let prev=null;const ds=H.map(x=>{const v=prev&&x.d?Math.max(0,(x.d-prev)/1e3):null;if(x.d)prev=x.d;return v});
-  const mx=Math.max(1,...ds.filter(v=>v!=null)),f0=H.find(x=>x.d),fl=[...H].reverse().find(x=>x.d),tot=f0&&fl?(fl.d-f0.d)/1e3:null,slow=ds.indexOf(Math.max(...ds.filter(v=>v!=null)));
-  return`<div class="hops"><div class="hh">Delivery path · ${H.length} hop${H.length>1?'s':''}${tot!=null?' · '+dur(tot)+' in transit':''}</div>${H.map((x,i)=>`<div class="hop${i===slow&&ds[i]>60?' slow':''}"><span class="hn">${i+1}</span><span class="hb"><b>${esc(x.by||'unknown server')}</b>${x.from?`<small>from ${esc(x.from)}</small>`:''}</span><span class="hw">${x.tls?'<span class="pill ok">Encrypted</span>':x.w?`<span class="pill">${esc(x.w)}</span>`:''}</span><span class="ht">${ds[i]!=null?'+'+dur(ds[i]):''}</span><span class="hbar"><i style="width:${ds[i]!=null?Math.max(3,ds[i]/mx*100):0}%"></i></span></div>`).join('')}</div>`}
-const unsub=m=>{const v=hget(m.h,'list-unsubscribe')||'';return(v.match(/<(https?:[^>]+)>/i)||v.match(/<(mailto:[^>]+)>/i)||[])[1]||''};
-function details(m){const h=m.h,A=authOf(h),pill=(k,v)=>`<span class="pill ${v==='pass'?'ok':/fail|softfail|none|temperror|permerror/.test(v)?'bad':''}">${k.toUpperCase()} ${esc(v)}</span>`;
-  const signed=((hget(h,'dkim-signature')||'').match(/\bd=([^;\s]+)/)||[])[1],mailed=dom(hget(h,'return-path')||''),mailer=hget(h,'x-mailer')||hget(h,'user-agent')||'';
-  const R=[['From',m.from.email?`${nm(m.from)} &lt;${esc(m.from.email)}&gt;`:esc(nm(m.from))],['Reply-To',esc(m.reply.map(a=>a.email).join(', '))],['To',esc(m.to.map(a=>a.name?`${a.name} <${a.email}>`:a.email).join(', '))],['Cc',esc(m.cc.map(a=>a.email).join(', '))],['Date',esc(full(m.date))],
-    ['Mailed by',esc(mailed)],['Signed by',esc(signed||'')],['Security',Object.keys(A).length?Object.entries(A).map(([k,v])=>pill(k,v)).join(' '):''],['Sent with',esc(mailer)],['Mailing list',esc(hget(h,'list-id')||'')],['Message ID',esc(m.mid)],['Folder',esc(m.folder)],['Format',esc(m.fmt+(m.tnef?' · winmail.dat unpacked':''))],['Size',m.buf?size(m.buf.byteLength):'']];
-  return`<table class="det">${R.filter(r=>r[1]).map(([k,v])=>`<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</table>${hopsHtml(m)}`}
-function warnOf(m){const A=authOf(m.h);return A.dmarc==='fail'||A.spf==='fail'||A.dkim==='fail'}
-function cardHtml(m,i,open){
-  const P=(l,lab)=>l.length?`<div class="pl">${lab}: ${l.map(a=>`<i title="${esc(a.email)}">${esc(a.name||a.email)}</i>`).join(', ')}</div>`:'';
-  if(!open)return`<button class="mc shut" data-open="${esc(m.id)}">${av(m.from,32)}<span class="who">${esc(nm(m.from))}</span><span class="sn1">${esc(m.snip)}</span><time>${esc(short(m.date))}</time></button>`;
-  const fl=files(m),cards=m.atts.filter(isIcs).map(inviteCard).join('')+m.atts.filter(isVcf).map(contactCard).join('');
-  return`<section class="mc${m.id===S.sel?' cur':''}" data-m="${esc(m.id)}">
-<div class="meta">${av(m.from,44)}<div class="mw"><div class="fl"><b>${esc(nm(m.from))}</b> ${m.from.name&&m.from.email?`<span class="em">&lt;${esc(m.from.email)}&gt;</span>`:''}${warnOf(m)?' <span class="pill bad" title="This message failed sender checks">Unverified sender</span>':''}</div>
-${P(m.to,'To')}${P(m.cc,'Cc')}${P(m.bcc,'Bcc')}<div class="lnks"><button class="lnk" data-det="${esc(m.id)}">${S.det.has(m.id)?'Hide details':'Details'}</button>${unsub(m)?`<a class="lnk" href="${esc(unsub(m))}" target="_blank" rel="noopener">Unsubscribe</a>`:''}</div></div><time>${esc(full(m.date))}</time></div>
-${S.det.has(m.id)?details(m):''}${cards}
-${fl.length?`<div class="atts">${fl.map(a=>`<button class="att" data-a="${m.atts.indexOf(a)}" data-mi="${esc(m.id)}">${fileIcon(a)}<span><b>${esc(a.name)}</b><small>${a.sub?'Outlook message · opens in mailbox':a.type==='message/rfc822'?'Email · opens in mailbox':size(a.size)}</small></span></button>`).join('')}${fl.filter(a=>a.size).length>1?`<button class="att zipb" data-zip="${esc(m.id)}"><span class="fi" style="--c:#8a7a5c">ZIP</span><span><b>Save all</b><small>${fl.filter(a=>a.size).length} files</small></span></button>`:''}</div>`:''}
-<div class="body" id="b${i}"></div></section>`}
-function read(){
-  const m=cur(),R=$('#read');
-  if(!m){R.innerHTML=S.msgs.length?`<div class="empty"><div>${ART}<h3>No message selected</h3><p>Pick a message from the list, or press ↓ to start reading.</p></div></div>`
-    :`<div class="empty"><div>${ART}<h3>Open your email files</h3><p>Drop any email file, mailbox or archive here: .eml, .msg, .pst, .ost, .olm, .mbox, Maildir, .zip, .7z, .rar, .pdf and more. Everything stays in your browser.</p><div class="row2"><button class="btn" data-pick="f">Choose files</button><button class="btn alt" data-pick="d">Choose a folder</button></div></div></div>`;return}
-  const T=CFG.conv?(TM.get(m.id)||[m]):[m],v=rows(),ix=v.findIndex(r=>r.ms.some(x=>x.id===m.id));
-  R.innerHTML=`<div class="rtool">
-<button class="ib back" id="back" aria-label="Back to messages">${IC.back}</button>
-<button class="ib" id="tPrev" aria-label="Previous" ${ix<=0?'disabled':''}>${IC.up}</button><button class="ib" id="tNext" aria-label="Next" ${ix<0||ix>=v.length-1?'disabled':''}>${IC.down}</button>
-<span class="grow"></span>
-<button class="ib" id="tReply" title="Reply (R)" aria-label="Reply">${IC.reply}</button><button class="ib" id="tFwd" title="Forward (F)" aria-label="Forward">${IC.fwd}</button><span class="sep"></span>
-<button class="ib" id="tStar" aria-pressed="${m.starred}" title="Star (S)" aria-label="Star">${m.starred?IC.starF:IC.star}</button>
-<button class="ib" id="tUn" title="Mark as unread (U)" aria-label="Mark as unread">${IC.unread}</button>
-<button class="ib" id="tSrc" aria-pressed="${S.src}" title="Show source" aria-label="Show source">${IC.src}</button>
-<button class="ib" id="tPrint" title="Print or save as PDF (P)" aria-label="Print">${IC.print}</button>
-<button class="ib" id="tSave" title="Save original file" aria-label="Save original file">${IC.save}</button>
-<button class="ib" id="tDel" title="Remove from mailbox (Delete)" aria-label="Remove from mailbox">${IC.trash}</button></div>
-<div class="rsc"><article class="msg"><h1>${esc(ns(T[0].subject)||m.subject||'(no subject)')}</h1>${T.length>1?`<p class="tc">${T.length} messages in this conversation</p>`:''}
-${T.map((x,i)=>cardHtml(x,i,T.length===1||S.open.has(x.id)||x.id===m.id)).join('')}</article></div>`;
-  T.forEach((x,i)=>{const b=$('#b'+i);if(b)body(x,b)});
-  if(T.length>1)$('.mc.cur')?.scrollIntoView({block:'start'})}
-function body(m,B){
-  if(m.kind==='pdf'&&!S.src){const a=m.atts.find(isPdf);if(a){B.innerHTML=`<div class="paper pdfw"><iframe class="pdfv" src="${url(a)}" title="${esc(a.name)}"></iframe></div><details class="xt"><summary>Text from this PDF</summary><div class="plain">${linkify(esc(m.text||''))}</div></details>`;return}}
-  if(S.src&&m.id===S.sel){B.innerHTML=`<pre class="src">${esc(m.srcText??dec(lat(m.raw.length>3e6?m.raw.slice(0,3e6):m.raw)))}</pre>`;return}
-  if(m.html){
-    let html=m.html.replace(/<script[\s\S]*?<\/script>/gi,'');
-    m.atts.forEach(a=>{if(a.cid&&a.size)html=html.split('cid:'+a.cid).join(url(a))});
-    const remote=/<img[^>]+src\s*=\s*["']?(https?:)?\/\//i.test(html)||/url\(\s*["']?(https?:)?\/\//i.test(html)||/<link[^>]+href\s*=\s*["']?https?:/i.test(html);
-    const ok=CFG.remote==='always'||imgOk.has(m.id)||trusted.has((m.from.email||'').toLowerCase());
-    const csp=ok?"default-src 'none'; img-src data: blob: https: http:; style-src 'unsafe-inline' https:; font-src data: https:; media-src data: blob: https:":"default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; font-src data:; media-src data: blob:";
-    B.innerHTML=(remote&&!ok?`<div class="note"><span>Pictures from the web are blocked to protect your privacy (they can tell the sender you opened this).</span><button data-ld="${esc(m.id)}">Load pictures</button>${m.from.email?`<button data-tr="${esc(m.id)}">Always from this sender</button>`:''}</div>`:'')+'<div class="warn" hidden></div><div class="paper"></div>';
-    const f=document.createElement('iframe');
-    f.setAttribute('sandbox','allow-same-origin allow-popups allow-popups-to-escape-sandbox');f.title='Message body';
-    f.srcdoc='<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="'+csp+'"><base target="_blank"><style>html,body{margin:0}body{font:15px/1.5 -apple-system,BlinkMacSystemFont,Inter,"Segoe UI",sans-serif;color:#1c1c1e;background:#fff;overflow-wrap:anywhere;overflow-x:auto}img{max-width:100%;height:auto}pre{white-space:pre-wrap}</style>'+html;
-    const fit=()=>{try{const d=f.contentDocument;f.style.height=Math.max(d.documentElement.scrollHeight,d.body?.scrollHeight||0)+'px'}catch(e){f.style.height='70vh'}};
-    f.onload=()=>{fit();try{const d=f.contentDocument;d.querySelectorAll('img').forEach(i=>i.addEventListener('load',fit));const ro=new ResizeObserver(fit);ro.observe(d.body);
-      const bad=[...d.querySelectorAll('a[href]')].filter(a=>{const t=a.textContent.trim();if(!/^(https?:\/\/)?(www\.)?[a-z0-9-]+(\.[a-z0-9-]+)+(\/\S*)?$/i.test(t))return false;try{const th=new URL(/^https?:/i.test(t)?t:'http://'+t).hostname.replace(/^www\./,''),hh=new URL(a.href).hostname.replace(/^www\./,'');return hh&&th!==hh&&!hh.endsWith('.'+th)&&!th.endsWith('.'+hh)}catch(e){return false}});
-      bad.forEach(a=>{a.style.outline='2px solid #e5484d';a.style.outlineOffset='2px';a.title='Careful: this link really goes to '+new URL(a.href).hostname});
-      if(bad.length){const w=B.querySelector('.warn');w.hidden=false;w.innerHTML=`${IC.shield}<span><b>Check links before clicking.</b> ${bad.length} link${bad.length>1?'s':''} in this message ${bad.length>1?'show':'shows'} one address but ${bad.length>1?'go':'goes'} somewhere else (marked in red), e.g. <b>${esc(new URL(bad[0].href).hostname)}</b>.</span>`}}catch(e){}};
-    B.lastChild.appendChild(f);return}
-  const t=m.text||'';
-  B.innerHTML=t.trim()?`<div class="plain">${linkify(esc(t)).split('\n').map(l=>/^\s*&gt;/.test(l)?`<span class="q">${l||' '}</span>`:l).join('\n').replace(/<\/span>\n/g,'</span>')}</div>`:'<p style="color:var(--mute)">This message has no text.</p>'}
-function render(){side();list();read()}
-
-/* =================== actions =================== */
-function select(id){
-  S.sel=id;const m=cur();S.src=false;
-  if(m){const T=CFG.conv?(TM.get(id)||[m]):[m];S.open=new Set(T.filter(x=>x.unread).map(x=>x.id));S.open.add(id);T.forEach(x=>{if(x.unread){x.unread=false;put(x)}})}
-  document.body.classList.toggle('reading',!!m);render();$('.rsc')?.scrollTo(0,0)}
-function step(d){const v=rows();if(!v.length)return;let i=v.findIndex(r=>r.ms.some(x=>x.id===S.sel));i=i<0?0:Math.max(0,Math.min(v.length-1,i+d));select(v[i].m.id)}
-function remove(){const m=cur();if(!m)return;const v=rows(),i=v.findIndex(r=>r.ms.some(x=>x.id===m.id));
-  S.msgs=S.msgs.filter(x=>x!==m);del(m.id);recalc();const nx=(TM.get(v[i]?.m.id)?v[i]:null)||v[i+1]||v[i-1];S.sel=small()?null:(nx&&nx.m!==m?nx.m.id:null);if(!S.sel)document.body.classList.remove('reading');render();
-  toast('Removed from mailbox',()=>{S.msgs.push(m);put(m);recalc();S.sel=m.id;render()})}
-function printMsg(m){
-  const hd=`<h1 style="font:600 20px/1.3 sans-serif;margin:0 0 8px">${esc(m.subject||'(no subject)')}</h1><p style="font:13px/1.5 sans-serif;color:#555;margin:0 0 16px;border-bottom:1px solid #ddd;padding-bottom:12px"><b>From:</b> ${esc(nm(m.from))} ${m.from.email?'&lt;'+esc(m.from.email)+'&gt;':''}<br><b>To:</b> ${esc(m.to.map(a=>a.name||a.email).join(', '))}${m.cc.length?'<br><b>Cc:</b> '+esc(m.cc.map(a=>a.name||a.email).join(', ')):''}<br><b>Date:</b> ${esc(full(m.date))}${files(m).length?'<br><b>Attachments:</b> '+esc(files(m).map(a=>a.name).join(', ')):''}</p>`;
-  let html=m.html?m.html.replace(/<script[\s\S]*?<\/script>/gi,''):`<pre style="white-space:pre-wrap;font:14px/1.6 sans-serif">${esc(m.text||'')}</pre>`;
-  m.atts.forEach(a=>{if(a.cid&&a.size)html=html.split('cid:'+a.cid).join(url(a))});
-  const f=document.createElement('iframe');f.style.cssText='position:fixed;width:0;height:0;border:0;right:0;bottom:0';f.setAttribute('sandbox','allow-same-origin allow-modals');
-  f.srcdoc='<!DOCTYPE html><meta charset="utf-8"><title>'+esc(m.subject)+'</title><body style="margin:24px">'+hd+html;
-  f.onload=()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(e){toast("Printing isn't available in this viewer")}setTimeout(()=>f.remove(),60000)};
-  document.body.appendChild(f)}
-function act(k){const m=cur();if(!m)return;const s=m.subject||'';
-  const href=k==='r'?mailto((m.reply[0]||m.from).email||'',/^re:/i.test(s)?s:'Re: '+s,quote(m))
-    :mailto('',/^fwd?:/i.test(s)?s:'Fwd: '+s,`\n\n---------- Forwarded message ----------\nFrom: ${nm(m.from)} <${m.from.email}>\nDate: ${full(m.date)}\nSubject: ${s}\nTo: ${m.to.map(a=>a.email).join(', ')}\n\n${(m.text||m.snip||'').trim()}`);
-  const a=document.createElement('a');a.href=href;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
-  toast(k==='r'?'Opening your mail app to reply…':'Opening your mail app to forward…')}
-let WK=null,jobN=0;const jobs=new Map();
-function worker(){if(WK!==null)return WK;try{if(location.protocol==='file:'||typeof Worker==='undefined')throw 0;WK=new Worker('parser-worker.js');
-  WK.onmessage=e=>{const j=jobs.get(e.data.job);if(j)j(e.data)};WK.onerror=e=>{e.preventDefault?.();console.warn('Background reader unavailable, using the page instead');WK=false;for(const j of jobs.values())j({fail:true})}}catch(e){WK=false}return WK}
-function parseFiles(files,onBatch,onProg){return new Promise(res=>{
-  const local=async()=>{const items=[];for(const f of files){try{items.push(...await expand(f))}catch(e){items.push({error:String(e),name:f.name})}}
-    let n=0,out=[];onProg(0,items.length);for(const it of items){if(it.error)out.push(it);else if(it.page)out.push(Object.assign({},it,{depth:(it.depth||0)+1}));else try{out.push(parseAny(it.buf,Object.assign({name:it.name},it.meta||{})))}catch(e){out.push({error:String(e&&e.message||e),name:it.name})}
-      if(++n%40===0){onBatch(out);out=[];onProg(n,items.length);await tick()}}onBatch(out);onProg(n,items.length);res()};
-  const w=worker();if(!w)return local();
-  const id=++jobN;let got=false;
-  jobs.set(id,d=>{if(d.fail){jobs.delete(id);got?res():local();return}got=true;if(d.batch&&d.batch.length)onBatch(d.batch);if(d.total!=null)onProg(d.progress,d.total);if(d.done){jobs.delete(id);res()}});
-  w.postMessage({job:id,files})})}
-function prog(n,t){const P=$('#prog');if(n==null){P.hidden=true;return}P.hidden=false;P.firstChild.style.width=(t?Math.min(100,n/t*100):Math.min(90,3+n/50))+'%';if(!t&&n)$('#cnt').textContent=`Unpacking… ${n.toLocaleString()} emails found`;else if(t>40)$('#cnt').textContent=`Reading ${n.toLocaleString()} of ${t.toLocaleString()}…`}
-async function addBufs(items,extra=[]){
-  if(S.msgs.some(m=>m.sample)){S.msgs=S.msgs.filter(m=>!m.sample);S.sel=null}
-  const have=new Set(S.msgs.map(m=>m.id));let add=0,dup=0,bad=0,first=null,lastR=Date.now();
-  const pageQ=[];
-  const push=m=>{if(m.page){pageQ.push(m);return}if(m.error){bad++;console.warn('Could not read',m.name,m.error);return}if(have.has(m.id)){dup++;first=first||m.id;return}have.add(m.id);S.msgs.push(m);add++;first=first||m.id};
-  extra.forEach(push);putAll(extra);
-  const run=async its=>{prog(0,0);await parseFiles(its,b=>{const n0=S.msgs.length;b.forEach(push);putAll(S.msgs.slice(n0));if(Date.now()-lastR>900){lastR=Date.now();recalc();side();list(true)}},prog);prog(null)};
-  if(items.length)await run(items);
-  for(let round=0;pageQ.length&&round<4;round++){const q=pageQ.splice(0),next=[];
-    for(const it of q){if((it.depth||0)>6)continue;try{$('#cnt').textContent=it.page==='pdf'?`Reading ${it.name}…`:it.page==='pst'?`Opening Outlook data file…`:`Unpacking ${it.name}…`;next.push(...await pageItem(it))}catch(e){bad++;console.warn('Could not read',it.name,e)}}
-    if(next.length)await run(next)}
-  recalc();S.folder='inbox';S.q='';$('#q').value='';S.multi.clear();bulk();
-  if(first&&(!small()||add+dup===1))select(first);else render();
-  toast([add?`Added ${add.toLocaleString()} message${add>1?'s':''}`:'',dup?`${dup.toLocaleString()} already here`:'',bad?`${bad} couldn't be read`:''].filter(Boolean).join(' · ')||'No emails found')}
-const loadScript=src=>new Promise((ok,no)=>{if(document.querySelector(`script[data-src="${src}"]`))return ok();const s=document.createElement('script');s.src=src;s.dataset.src=src;s.onload=ok;s.onerror=()=>no(new Error('Could not load '+src));document.head.appendChild(s)});
-async function pdfItem(it){await loadScript('vendor/pdfjs/pdf.min.js');const P=window.pdfjsLib;P.GlobalWorkerOptions.workerSrc='vendor/pdfjs/pdf.worker.min.js';
-  const doc=await P.getDocument({data:new Uint8Array(it.buf.slice(0)),isEvalSupported:false}).promise;let text='';
-  for(let i=1;i<=Math.min(doc.numPages,80);i++){const pg=await doc.getPage(i),tc=await pg.getTextContent();for(const x of tc.items)text+=x.str+(x.hasEOL?'\n':' ');text+='\n\n'}
-  const info=(await doc.getMetadata().catch(()=>({})))?.info||{};const lines=text.split('\n').map(x=>x.trim()).filter(Boolean);
-  const o=fromHeaderLines(headerLines(lines),info.Title||it.name.replace(/\.pdf$/i,''));if(!o.from&&info.Author)o.from={name:info.Author,email:''};if(!o.date)o.date=dt(info.CreationDate);
-  return emlItem(Object.assign(o,{fmt:'PDF document',kind:'pdf',folder:it.meta?.folder||'',text:text.trim()||'(This PDF has no selectable text.)',atts:[{name:it.name,type:'application/pdf',bytes:new Uint8Array(it.buf)}]}),it.name)}
-async function archItems(it){const{Archive}=await import(new URL('vendor/libarchive/libarchive.js',location.href).href);Archive.init({workerUrl:new URL('vendor/libarchive/worker-bundle.js',location.href).href});
-  const ar=await Archive.open(new File([it.buf],it.name));const arr=await ar.getFilesArray(),fs=[];
-  for(const{file,path}of arr){try{const f=file.extract?await file.extract():file;fs.push({buf:await f.arrayBuffer(),name:f.name,path:(path||'')+f.name,depth:it.depth})}catch(e){}}try{await ar.close?.()}catch(e){}
-  const mails=fs.filter(f=>{const k=sniff(new Uint8Array(f.buf),f.name,f.path);return k&&!['pdf','html','txt','csv','json','xml'].includes(k)||/(^|\/)(cur|new)\//.test(f.path)});
-  if(!mails.length)return fs.length?[bundle(it.name,fs.slice(0,300).map(f=>({name:f.name,bytes:new Uint8Array(f.buf)})),it.page==='rar'?'RAR archive':'7-Zip archive')]:[];
-  return mails.map(f=>Object.assign(f,{meta:{folder:f.path.includes('/')?f.path.split('/').slice(0,-1).filter(x=>!/^(cur|new|tmp)$/.test(x)).join('/'):''}}))}
-async function pageItem(it){if(it.page==='pdf')return[await pdfItem(it)];if(it.page==='7z'||it.page==='rar')return archItems(it);if(it.page==='pst'){await loadScript('vendor/pst.js');return pstItems(new Uint8Array(it.buf),it.name)}return[]}
-async function addFiles(list){
-  const fl=[...list].map(x=>x instanceof File?{file:x,path:x.webkitRelativePath||x.name}:x).filter(({file,path})=>!/(^|\/)(\.DS_Store|Thumbs\.db|desktop\.ini)$|(^|\/)\._/i.test(path)&&file.size>0);
-  if(!fl.length){toast('No files to open');return}
-  const items=[];for(const{file,path}of fl){const dir=path.includes('/')?path.split('/').slice(0,-1).filter(x=>!/^(cur|new|tmp)$/.test(x)).join('/'):'';items.push({buf:await file.arrayBuffer(),name:file.name,path,meta:dir?{folder:dir}:{}})}
-  addBufs(items)}
-async function dropped(dt){
-  const ents=[...(dt.items||[])].map(i=>i.webkitGetAsEntry&&i.webkitGetAsEntry()).filter(Boolean);
-  if(!ents.length)return addFiles(dt.files);
-  const out=[],go=e=>new Promise(r=>{if(e.isFile)e.file(f=>{out.push({file:f,path:(e.fullPath||f.name).replace(/^\//,'')});r()},()=>r());else if(e.isDirectory){const rd=e.createReader(),acc=[];const nx=()=>rd.readEntries(async es=>{if(!es.length){for(const x of acc)await go(x);r()}else{acc.push(...es);nx()}},()=>r());nx()}else r()});
-  for(const e of ents)await go(e);addFiles(out)}
-function lb(title,sub,html,saveA){$('#lbT').textContent=title;$('#lbS').textContent=sub||'';const sv=$('#lbSave');sv.hidden=!saveA;if(saveA){sv.href=url(saveA);sv.download=saveA.name}$('#lbB').innerHTML=html;$('#lb').classList.add('on');$('#lbX').focus()}
-async function preview(m,i){
-  const a=m.atts[i];if(!a)return;
-  if(a.sub){addBufs([],[Object.assign(a.sub,{name:a.name})]);return}
-  if(a.type==='message/rfc822'||/\.eml$/i.test(a.name)){addBufs([{buf:a.bytes.slice().buffer,name:a.name}]);return}
-  if(/\.msg$/i.test(a.name)&&a.bytes[0]===0xD0){addBufs([{buf:a.bytes.slice().buffer,name:a.name}]);return}
-  let h;
-  if(isImg(a))h=`<img src="${url(a)}" alt="${esc(a.name)}">`;
-  else if(isIcs(a))h=inviteCard(a)+`<pre>${esc(dec(a.bytes,a.charset))}</pre>`;
-  else if(isVcf(a))h=contactCard(a);
-  else if(/zip/.test(a.type)||/\.zip$/i.test(a.name)){let es=[];try{es=await unzip(a.bytes)}catch(e){}const ml=es.filter(e=>MAIL_OK.test(e.path)||/\.zip$/i.test(e.path)),tot=es.reduce((x,e)=>x+e.size,0);
-    h=`<div class="zl">${ml.length?`<button class="btn" data-zipopen="1">Open ${ml.length} email file${ml.length>1?'s':''} in MailPeek</button>`:''}<p class="cm">${es.length} file${es.length===1?'':'s'} · ${size(tot)} unpacked</p><table class="det">${es.slice(0,400).map(e=>`<tr><td>${esc(e.path)}${e.enc?' (locked)':''}</td><td style="text-align:right;white-space:nowrap">${size(e.size)}</td></tr>`).join('')}</table>${es.length>400?`<p class="cm">…and ${es.length-400} more</p>`:''}</div>`;
-    lb(a.name,size(a.size),h,a);const ob=$('[data-zipopen]');if(ob)ob.onclick=()=>{closeLb();addBufs([{buf:a.bytes.slice().buffer,name:a.name}])};return}
-  else if(isPdf(a))h=`<iframe class="pdf" src="${url(a)}" title="${esc(a.name)}"></iframe><p class="pdfn">If the PDF doesn't show, use Save.</p>`;
-  else if(isTxt(a))h=`<pre>${esc(dec(a.bytes,a.charset))}</pre>`;
-  else if(/^audio\//.test(a.type))h=`<audio controls src="${url(a)}"></audio>`;
-  else if(/^video\//.test(a.type))h=`<video controls src="${url(a)}"></video>`;
-  else h=`<div style="text-align:center;padding:30px">${fileIcon(a)}<p style="color:var(--mute)">There's no preview for this kind of file. Use Save to open it.</p></div>`;
-  lb(a.name,size(a.size),h,a)}
-const closeLb=()=>{$('#lb').classList.remove('on');$('#lbB').innerHTML=''};
-function help(){
-  const K=[['↑ ↓ or J K','Previous / next'],['R','Reply'],['F','Forward'],['S','Star'],['U','Mark read / unread'],['P','Print or save as PDF'],['Delete','Remove from mailbox'],['X','Select / deselect'],['⌘A or Ctrl A','Select all'],['⌘ or Ctrl click','Add to selection'],['Shift click','Select a range'],['/','Search'],[',','Settings'],['Esc','Close / go back'],['?','This sheet']];
-  const Q=[['from:nadia','Sender name or address'],['to:me@site.com','To or Cc'],['subject:invoice','Subject'],['has:attachment','Also has:image, has:pdf, has:invite, has:link'],['is:unread','Also is:starred, is:read, is:newsletter'],['filename:report','Attachment name'],['after:2026-12-01','Also before:'],['larger:2mb','Also smaller:'],['-from:news','Minus excludes']];
-  lb('Shortcuts, search & formats','',`<div class="keys">${K.map(([k,d])=>`<span>${k.split(' or ').map(x=>`<kbd>${esc(x)}</kbd>`).join(' or ')}</span><span>${d}</span>`).join('')}</div><h4 class="kh">Search</h4><div class="keys">${Q.map(([k,d])=>`<span><kbd>${esc(k)}</kbd></span><span>${d}</span>`).join('')}</div><h4 class="kh">Opens</h4><div class="keys">${FORMATS.map(([k,d])=>`<span><b>${k}</b></span><span>${d}</span>`).join('')}</div>`)}
-const FORMATS=[['Emails','.eml .emlx .msg .mime .mim .rfc822 .mht .mhtml'],['Mailboxes','.mbox .mbx .mboxrd .mboxo .mboxcl .mboxcl2, Maildir folders (.maildir .mdir)'],['Outlook','.pst .ost .olm .msg, winmail.dat'],['Archives','.zip .tar .tar.gz .tgz .gz .7z .rar .uue'],['Exports','.pdf .html .htm .txt .csv .json .xml']];
-function settings(){
-  const seg=(k,o)=>`<div class="seg" role="radiogroup">${o.map(([v,l])=>`<button role="radio" aria-checked="${String(CFG[k])===String(v)}" data-k="${k}" data-v="${v}">${l}</button>`).join('')}</div>`;
-  lb('Settings','',`<div class="set"><span>Appearance</span>${seg('theme',[['system','System'],['light','Light'],['dark','Dark']])}
-<span>Replies</span>${seg('conv',[[true,'Group into conversations'],[false,'Show separately']])}
-<span>Date headers</span>${seg('groups',[[true,'Show'],[false,'Hide']])}
-<span>List density</span>${seg('density',[['comfortable','Comfortable'],['compact','Compact']])}
-<span>Preview</span>${seg('lines',[[0,'None'],[1,'1 line'],[2,'2 lines']])}
-<span>Web pictures</span>${seg('remote',[['ask','Ask first'],['always','Always load']])}
-<span>Trusted senders</span><div class="cm">${trusted.size?`${trusted.size} sender${trusted.size>1?'s':''} <button class="lnk" id="clrT">Forget them</button>`:'None yet'}</div></div>`)}
-
-/* =================== multi-select =================== */
-const picked=()=>[...S.multi].flatMap(k=>VL.ms.get(k)||[byId(k)]).filter(Boolean);
-function bulk(){const n=S.multi.size,B=$('#bulk');document.body.classList.toggle('picking',n>0||S.selMode);B.hidden=!n&&!S.selMode;$('#bulkN').textContent=n?`${n.toLocaleString()} selected`:'Tap messages to select';B.querySelectorAll('[data-b]:not([data-b=x]):not([data-b=all])').forEach(b=>b.disabled=!n)}
-const csvOf=ms=>{const q=v=>`"${String(v??'').replace(/"/g,'""')}"`,L=a=>a.map(x=>x.name?`${x.name} <${x.email}>`:x.email).join('; ');
-  return['Date,From name,From email,To,Cc,Subject,Attachments,Size (KB),Unread,Starred,Format,Message-ID',...ms.map(m=>[m.date?m.date.toISOString():'',m.from.name,m.from.email,L(m.to),L(m.cc),m.subject,files(m).map(a=>a.name).join('; '),m.buf?(m.buf.byteLength/1024).toFixed(1):'',m.unread?'yes':'no',m.starred?'yes':'no',m.fmt,m.mid].map(q).join(','))].join('\r\n')};
-const zipOf=ms=>{const fs=ms.filter(m=>m.buf).map(m=>({name:fname((m.date?m.date.toISOString().slice(0,10)+' ':'')+(m.subject||'message'))+'.'+(m.ext||'eml'),bytes:new Uint8Array(m.buf)}));return zip(fs)};
-function bulkAct(k){const ms=k==='list'?view():picked();if(!ms.length&&k!=='x')return;
-  if(k==='read'||k==='unread'){ms.forEach(m=>m.unread=k==='unread');putAll(ms);side();list(true);toast(`Marked ${ms.length} as ${k}`)}
-  else if(k==='star'){const all=ms.every(m=>m.starred);ms.forEach(m=>m.starred=!all);putAll(ms);render();toast(all?'Unstarred':'Starred')}
-  else if(k==='zip'){save(zipOf(ms),`MailPeek ${ms.length} messages.zip`)}
-  else if(k==='csv'){save(new Blob(['\ufeff'+csvOf(ms)],{type:'text/csv'}),`MailPeek ${ms.length} messages.csv`)}
-  else if(k==='del'){const gone=new Set(ms.map(m=>m.id));S.msgs=S.msgs.filter(m=>!gone.has(m.id));ms.forEach(m=>del(m.id));if(gone.has(S.sel))S.sel=null;S.multi.clear();recalc();bulk();render();toast(`Removed ${ms.length} message${ms.length>1?'s':''}`,()=>{S.msgs.push(...ms);putAll(ms);recalc();render()})}
-  else if(k==='x'){S.multi.clear();S.selMode=false;bulk();draw()}
-  else if(k==='all'){VL.order.forEach(id=>S.multi.add(id));bulk();draw()}}
-$('#bulk').onclick=e=>{const b=e.target.closest('[data-b]');if(b)bulkAct(b.dataset.b)};
-$('#moreB').onclick=e=>{e.stopPropagation();$('#menu').hidden=!$('#menu').hidden};
-addEventListener('click',e=>{if(!e.target.closest('#menu'))$('#menu').hidden=true});
-$('#menu').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;$('#menu').hidden=true;const k=b.dataset.m;
-  if(k==='select'){S.selMode=true;bulk();draw()}else if(k==='all'){S.selMode=true;bulkAct('all')}
-  else if(k==='readall'){const ms=view().filter(m=>m.unread);ms.forEach(m=>m.unread=false);putAll(ms);render();toast(`Marked ${ms.length} as read`)}
-  else if(k==='csv'){const ms=view();save(new Blob(['\ufeff'+csvOf(ms)],{type:'text/csv'}),`MailPeek ${fdef()?.[1]||'list'} ${ms.length}.csv`)}
-  else if(k==='zip'){const ms=view();save(zipOf(ms),`MailPeek ${fdef()?.[1]||'list'} ${ms.length}.zip`)}};
-$('#list').addEventListener('scroll',redraw,{passive:true});addEventListener('resize',redraw);
-
-/* =================== events =================== */
-$('#oF').onclick=()=>$('#fi').click();$('#oD').onclick=()=>$('#fd').click();
-$('#fi').onchange=e=>{addFiles(e.target.files);e.target.value=''};
-$('#fd').onchange=e=>{addFiles(e.target.files);e.target.value=''};
-let qt;$('#q').oninput=e=>{S.q=e.target.value;S.multi.clear();bulk();clearTimeout(qt);qt=setTimeout(list,90)};
-$('#qh').onmousedown=e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();const q=$('#q');q.value=(q.value.trim()+' '+b.textContent).trimStart();S.q=q.value;list();q.focus()};
-$('#sortB').onclick=()=>{S.sort*=-1;$('#sortB').title=S.sort<0?'Newest first':'Oldest first';toast(S.sort<0?'Newest first':'Oldest first');list()};
-$('#menuB').onclick=()=>document.body.classList.add('menu');
-$('#scrim').onclick=()=>document.body.classList.remove('menu');
-$('#side').onclick=e=>{const f=e.target.closest('[data-f]');
-  if(f){S.folder=f.dataset.f;S.multi.clear();bulk();document.body.classList.remove('menu');side();list();return}
-  if(e.target.id==='clr'){const b=e.target;if(S.msgs.some(m=>m.sample)||b.dataset.sure){S.msgs.forEach(m=>del(m.id));S.msgs=[];S.sel=null;S.folder='inbox';recalc();document.body.classList.remove('reading');render()}else{b.dataset.sure=1;b.textContent='Tap again to remove every message';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Clear mailbox'}},3500)}}};
-$('#list').onclick=e=>{const r=e.target.closest('.row');if(!r)return;const id=r.dataset.id;
-  if(e.shiftKey&&S.anchor){const a=VL.order.indexOf(S.anchor),b=VL.order.indexOf(id);if(a>=0&&b>=0){const[x,y]=a<b?[a,b]:[b,a];for(let i=x;i<=y;i++)S.multi.add(VL.order[i])}bulk();draw();return}
-  if(e.metaKey||e.ctrlKey||S.selMode||S.multi.size||e.target.closest('.ck')){S.multi.has(id)?S.multi.delete(id):S.multi.add(id);S.anchor=id;bulk();draw();return}
-  S.anchor=id;select(id)};
-const byId=id=>S.msgs.find(x=>x.id===id);
-$('#read').onclick=e=>{const t=e.target.closest('button');if(!t)return;const m=cur(),d=t.dataset;
-  if(d.pick)return $(d.pick==='f'?'#fi':'#fd').click();
-  if(d.a!=null)return preview(byId(d.mi)||m,+d.a);
-  if(d.zip){const x=byId(d.zip);save(zip(files(x).filter(a=>a.size)),fname(x.subject)+' attachments.zip');return}
-  if(d.open){S.open.add(d.open);S.sel=d.open;read();return}
-  if(d.det){S.det.has(d.det)?S.det.delete(d.det):S.det.add(d.det);read();return}
-  if(d.ld){imgOk.add(d.ld);return read()}
-  if(d.tr){const x=byId(d.tr);trusted.add(x.from.email.toLowerCase());LS.set('trusted',[...trusted]);toast('Pictures from '+x.from.email+' will load');return read()}
-  ({back:()=>{document.body.classList.remove('reading');list()},tPrev:()=>step(-1),tNext:()=>step(1),
-    tStar:()=>{m.starred=!m.starred;put(m);render()},tUn:()=>{m.unread=true;put(m);toast('Marked as unread');side();list()},
-    tSrc:()=>{S.src=!S.src;read()},tDel:remove,tReply:()=>act('r'),tFwd:()=>act('f'),tPrint:()=>printMsg(m),
-    tSave:()=>m.buf?save(new Blob([m.buf],{type:m.ext==='msg'?'application/vnd.ms-outlook':'message/rfc822'}),fname(m.subject)+'.'+(m.ext||'eml')):toast('This message only exists inside another email')})[t.id]?.()};
-$('#read').addEventListener('click',e=>{const s=e.target.closest('.mc:not(.shut)');if(s&&s.dataset.m&&s.dataset.m!==S.sel&&!e.target.closest('button,a')){S.sel=s.dataset.m;document.querySelectorAll('.mc.cur').forEach(x=>x.classList.remove('cur'));s.classList.add('cur');const tb=$('#tStar');if(tb){const m=cur();tb.innerHTML=m.starred?IC.starF:IC.star;tb.setAttribute('aria-pressed',m.starred)}}});
-$('#lbX').onclick=closeLb;$('#lb').onclick=e=>{if(e.target.id==='lb')return closeLb();const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.k){const k=b.dataset.k,v=b.dataset.v;CFG[k]=v==='true'?true:v==='false'?false:/^\d+$/.test(v)?+v:v;LS.set('cfg',CFG);applyCfg();render();settings()}
-  if(b.id==='clrT'){trusted.clear();LS.set('trusted',[]);settings();read()}};
-$('#helpB').onclick=help;$('#setB').onclick=settings;
-let dc=0;
-addEventListener('dragenter',e=>{if([...(e.dataTransfer?.types||[])].includes('Files')){dc++;document.body.classList.add('dragging')}});
-addEventListener('dragleave',()=>{if(--dc<=0){dc=0;document.body.classList.remove('dragging')}});
-addEventListener('dragover',e=>e.preventDefault());
-addEventListener('drop',e=>{e.preventDefault();dc=0;document.body.classList.remove('dragging');if(e.dataTransfer)dropped(e.dataTransfer)});
-addEventListener('keydown',e=>{
-  if(e.key==='Escape'){if($('#lb').classList.contains('on'))return closeLb();if(S.multi.size||S.selMode)return bulkAct('x');if(document.activeElement===$('#q')){$('#q').blur();return}document.body.classList.remove('menu','reading');return}
-  if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName))return;
-  if((e.metaKey||e.ctrlKey)&&e.key==='a'&&!$('#lb').classList.contains('on')){e.preventDefault();bulkAct('all');return}
-  if(e.metaKey||e.ctrlKey||e.altKey)return;
-  const m=cur(),k=e.key;
-  if(k==='ArrowDown'||k==='j'){e.preventDefault();step(1)}else if(k==='ArrowUp'||k==='k'){e.preventDefault();step(-1)}
-  else if(k==='/'){e.preventDefault();$('#q').focus()}else if(k==='?')help();else if(k==='x'&&m){const key=VL.order.find(i=>(VL.ms.get(i)||[]).some(x=>x.id===S.sel));if(key){S.multi.has(key)?S.multi.delete(key):S.multi.add(key);S.anchor=key;bulk();draw()}}else if(k===',')settings();
-  else if(m&&k==='r')act('r');else if(m&&k==='f')act('f');else if(m&&k==='p')printMsg(m);
-  else if(m&&k==='s'){m.starred=!m.starred;put(m);render()}
-  else if(m&&k==='u'){m.unread=!m.unread;put(m);side();list()}
-  else if(m&&(k==='Delete'||k==='Backspace')){e.preventDefault();remove()}});
-{const sp=$('#split'),app=$('.app'),setW=w=>{w=Math.max(280,Math.min(600,w));app.style.setProperty('--lw',w+'px');return w};let w=LS.get('lw',0);if(w)setW(w);
-  sp.onpointerdown=e=>{e.preventDefault();sp.classList.add('on');sp.setPointerCapture(e.pointerId);const x0=e.clientX,w0=$('.mid').offsetWidth;
-    sp.onpointermove=ev=>{w=setW(w0+ev.clientX-x0)};sp.onpointerup=()=>{sp.classList.remove('on');sp.onpointermove=null;LS.set('lw',w)}};
-  sp.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){w=setW($('.mid').offsetWidth+(e.key==='ArrowLeft'?-20:20));LS.set('lw',w)}};
-  sp.ondblclick=()=>{app.style.removeProperty('--lw');LS.set('lw',0)}}
-addEventListener('claude:export',e=>e.detail?.setRows?.('#list',view().map(m=>({From:nm(m.from)+(m.from.email?` <${m.from.email}>`:''),Subject:m.subject,Date:full(m.date),Preview:m.snip,Attachments:files(m).map(a=>a.name).join(', '),Unread:m.unread?'yes':'no',Starred:m.starred?'yes':'no'}))));
-
-/* =================== sample messages =================== */
-function samples(){
-  const b=s=>btoa(unescape(encodeURIComponent(s))).replace(/.{76}/g,'$&\r\n'),now=Date.now(),D=h=>new Date(now-h*36e5).toUTCString().replace('GMT','+0000'),Dt=s=>new Date(now-s*1e3).toUTCString().replace('GMT','+0000');
-  const ic=h=>{const d=new Date(now+h*36e5),p=n=>String(n).padStart(2,'0');return d.getUTCFullYear()+p(d.getUTCMonth()+1)+p(d.getUTCDate())+'T'+p(d.getUTCHours())+'0000Z'};
-  const land='<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360"><rect width="640" height="360" fill="#f4dcc0"/><circle cx="470" cy="120" r="54" fill="#e8834f"/><path d="M0 260 160 150l120 90 120-110 240 140v90H0z" fill="#3f7d6e"/><path d="M0 360 210 230l140 80 130-60 160 110z" fill="#24564c"/></svg>';
-  const logo='<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120"><rect width="120" height="120" rx="28" fill="#3b2a20"/><path d="M38 52h40v18a20 20 0 0 1-40 0z" fill="#f3e3cf"/><path d="M78 56h6a8 8 0 0 1 0 16h-6" fill="none" stroke="#f3e3cf" stroke-width="5"/><path d="M50 34c-4 6 4 8 0 14M62 34c-4 6 4 8 0 14" stroke="#d99a5b" stroke-width="4" fill="none" stroke-linecap="round"/></svg>';
-  const J=a=>a.join('\r\n'),AR='Authentication-Results: mx.example.com; spf=pass smtp.mailfrom=fern.example; dkim=pass header.d=fern.example; dmarc=pass header.from=fern.example';
-  return[
-  J(['From: Nadia Rahman <nadia@fern.example>','To: You <you@example.com>','Cc: Arif Hossain <arif@riverline.example>','Subject: Kickoff on Thursday - agenda inside','Date: '+D(30),'Message-ID: <kick-01@fern.example>',AR,'DKIM-Signature: v=1; a=rsa-sha256; d=fern.example; s=mail;','Return-Path: <bounce@fern.example>','Received: from mx.example.com by inbox.example.com with LMTP id k3; '+Dt(107996),'Received: from mail.fern.example (mail.fern.example [198.51.100.7]) by mx.example.com with ESMTPS id x9; '+Dt(107997),'Received: from studio-laptop by mail.fern.example with ESMTPSA id q1; '+Dt(108000),'X-Mailer: Apple Mail (16.0)','MIME-Version: 1.0','Content-Type: multipart/alternative; boundary="alt1"','','--alt1','Content-Type: text/plain; charset=utf-8','','Hi! Quick agenda for Thursday 11am: brief, references, timeline. Bring the moodboard.','--alt1','Content-Type: text/html; charset=utf-8','Content-Transfer-Encoding: base64','',
-   b('<div style="max-width:560px;font-family:Helvetica,Arial,sans-serif;color:#222"><p>Hi!</p><p>Looking forward to Thursday. Here\'s the plan so we keep it to 45 minutes:</p><table style="border-collapse:collapse;width:100%;margin:16px 0"><tr><td style="padding:10px;border-bottom:1px solid #eee;width:70px;color:#888">11:00</td><td style="padding:10px;border-bottom:1px solid #eee"><b>Brief</b> - goals, audience, deliverables</td></tr><tr><td style="padding:10px;border-bottom:1px solid #eee;color:#888">11:15</td><td style="padding:10px;border-bottom:1px solid #eee"><b>References</b> - bring your moodboard</td></tr><tr><td style="padding:10px;color:#888">11:30</td><td style="padding:10px"><b>Timeline</b> - first cut by the 14th</td></tr></table><p><a href="https://fern.example/brief" style="display:inline-block;background:#1f6f5c;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none">Open the brief</a></p><p>See you then,<br>Nadia</p></div>'),'--alt1--']),
-  J(['From: Arif Hossain <arif@riverline.example>','To: Nadia Rahman <nadia@fern.example>','Cc: You <you@example.com>','Subject: Re: Kickoff on Thursday - agenda inside','Date: '+D(26),'Message-ID: <kick-02@riverline.example>','In-Reply-To: <kick-01@fern.example>','References: <kick-01@fern.example>','MIME-Version: 1.0','Content-Type: text/plain; charset=utf-8','','Works for me. I\'ll bring the location photos too.','','Arif','','> Looking forward to Thursday. Here\'s the plan so we keep it to 45 minutes.']),
-  J(['From: Nadia Rahman <nadia@fern.example>','To: You <you@example.com>, Arif Hossain <arif@riverline.example>','Subject: Invitation: Project kickoff','Date: '+D(25),'Message-ID: <kick-03@fern.example>','References: <kick-01@fern.example> <kick-02@riverline.example>','In-Reply-To: <kick-02@riverline.example>','MIME-Version: 1.0','Content-Type: multipart/mixed; boundary="cal3"','','--cal3','Content-Type: text/plain; charset=utf-8','','Sending a calendar invite so it\'s in everyone\'s diary.','--cal3','Content-Type: text/calendar; charset=utf-8; method=REQUEST; name="invite.ics"','Content-Disposition: attachment; filename="invite.ics"','',
-   'BEGIN:VCALENDAR','METHOD:REQUEST','BEGIN:VEVENT','SUMMARY:Project kickoff','DTSTART:'+ic(44),'DTEND:'+ic(45),'LOCATION:Fern Studio\\, 3rd floor','ORGANIZER;CN=Nadia Rahman:mailto:nadia@fern.example','ATTENDEE;CN=Arif Hossain:mailto:arif@riverline.example','ATTENDEE;CN=You:mailto:you@example.com','END:VEVENT','END:VCALENDAR','--cal3--']),
-  J(['From: "Arif Hossain" <arif@riverline.example>','To: you@example.com','Subject: Final cut notes + location photo','Date: '+D(50),'Message-ID: <cut-02@riverline.example>','MIME-Version: 1.0','Content-Type: multipart/mixed; boundary="mix2"','','--mix2','Content-Type: text/plain; charset=utf-8','Content-Transfer-Encoding: quoted-printable','',
-   'Hey,','','Watched the new cut twice =E2=80=94 the pacing in the second half is much bett=','er. Three small things:','','1. Trim the pause before the title card','2. Music swell 2 beats earlier','3. Colour on the sunset shot feels a bit green','','Photo from the location attached in case you need it for the thumbnail.','','Arif','--mix2','Content-Type: image/svg+xml; name="location.svg"','Content-Disposition: attachment; filename="location.svg"','Content-Transfer-Encoding: base64','',b(land),'--mix2','Content-Type: text/plain; name="notes.txt"','Content-Disposition: attachment; filename="notes.txt"','Content-Transfer-Encoding: base64','',b('00:12  trim pause\n00:48  music swell earlier\n01:30  sunset grade - pull green\n'),'--mix2','Content-Type: text/vcard; name="arif.vcf"','Content-Disposition: attachment; filename="arif.vcf"','','BEGIN:VCARD','VERSION:3.0','FN:Arif Hossain','ORG:Riverline Studio','TITLE:Director','EMAIL:arif@riverline.example','TEL:+880 1700 000000','END:VCARD','--mix2--']),
-  J(['From: =?UTF-8?B?'+b('তানিয়া')+'?= <tania@example.com>','To: you@example.com','Subject: =?UTF-8?B?'+b('শুক্রবার আড্ডা হবে?')+'?=','Date: '+D(74),'Message-ID: <adda-03@example.com>','MIME-Version: 1.0','Content-Type: text/plain; charset=utf-8','Content-Transfer-Encoding: base64','',b('কী খবর?\n\nশুক্রবার বিকেলে ফ্রি আছ? সবাই মিলে চা খেতে বসব ভাবছি। জায়গাটা পরে জানাচ্ছি।\n\nতানিয়া')]),
-  J(['From: Parcel Desk <notice@parcel-desk.example>','To: you@example.com','Subject: Your parcel is on hold','Date: '+D(100),'Message-ID: <hold-07@parcel-desk.example>','Authentication-Results: mx.example.com; spf=fail smtp.mailfrom=parcel-desk.example; dkim=none; dmarc=fail header.from=parcel-desk.example','MIME-Version: 1.0','Content-Type: text/html; charset=utf-8','',
-   '<div style="font-family:Arial,sans-serif;max-width:520px"><h2 style="margin:0 0 8px">Delivery attempt failed</h2><p>We could not deliver your parcel. Confirm your address within 24 hours:</p><p><a href="https://parcel-verify.example.net/login">https://track.parcel-desk.example</a></p><p style="color:#777;font-size:12px">An example of a deceptive link, shown so you can see the warning.</p></div>']),
-  J(['From: Harbor Coffee <hello@harbor.example>','To: you@example.com','List-Id: Harbor Coffee news <news.harbor.example>','List-Unsubscribe: <https://harbor.example/unsubscribe>, <mailto:unsubscribe@harbor.example>','Subject: Your December roast is here','Date: '+D(220),'Message-ID: <roast-04@harbor.example>','MIME-Version: 1.0','Content-Type: multipart/related; boundary="rel4"','','--rel4','Content-Type: text/html; charset=utf-8','Content-Transfer-Encoding: base64','',
-   b('<div style="background:#f6efe6;padding:28px 0;font-family:Georgia,serif"><div style="max-width:520px;margin:0 auto;background:#fff;border-radius:14px;padding:32px;text-align:center"><img src="cid:logo@harbor" width="72" height="72" alt="Harbor Coffee"><h1 style="font-size:26px;color:#3b2a20;margin:18px 0 8px">The December roast</h1><p style="color:#6b5a4e;font-size:16px;line-height:1.6">A washed Ethiopian with notes of bergamot, honey and black tea. Roasted on the 2nd, shipping this week.</p><p style="margin:24px 0"><a href="https://harbor.example/roast" style="background:#3b2a20;color:#fff;padding:12px 22px;border-radius:999px;text-decoration:none;font-family:Helvetica,Arial,sans-serif">See the roast</a></p></div></div>'),
-   '--rel4','Content-Type: image/svg+xml','Content-ID: <logo@harbor>','Content-Disposition: inline','Content-Transfer-Encoding: base64','',b(logo),'--rel4--']),
-  J(['From: Mira Chen <mira@northpaper.example>','To: You <you@example.com>','Subject: Invoice #2041 for November','Date: '+D(960),'Message-ID: <inv-05@northpaper.example>','MIME-Version: 1.0','Content-Type: multipart/mixed; boundary="mix5"','','--mix5','Content-Type: text/plain; charset=utf-8','','Hi,','','Attached is the invoice for November (4 videos). Payment within 14 days works for us.','','Thanks!','Mira','--mix5','Content-Type: text/csv; name="invoice-2041.csv"','Content-Disposition: attachment; filename="invoice-2041.csv"','Content-Transfer-Encoding: base64','',b('item,qty,price\nShort-form edit,4,120\nColour grade,4,30\nTotal,,600\n'),'--mix5--'])
-  ].map((r,i)=>parseEml(new TextEncoder().encode(r).buffer,{name:'sample-'+(i+1)+'.eml',sample:true,unread:i<3||i===5,starred:i===6}))}
-
-/* =================== boot =================== */
-applyCfg();
-(async()=>{
-  await idb();const rs=await all();
-  if(rs.length){prog(0,rs.length);await parseFiles(rs.map(r=>({buf:r.buf,name:r.name||'',meta:{id:r.id,unread:r.unread,starred:r.starred,added:r.added}})),b=>{for(const m of b)if(!m.error)S.msgs.push(m)},prog);prog(null)}
-  if(!S.msgs.length)S.msgs=samples();
-  recalc();
-  if(!small()){const r=rows()[0];if(r)select(r.m.id);else render()}else render();
-  try{if('launchQueue' in window)launchQueue.setConsumer(async p=>{if(p.files?.length)addFiles(await Promise.all(p.files.map(h=>h.getFile())))})}catch(e){}
-  try{if(/[?&]shared=1/.test(location.search)&&'caches' in window){const c=await caches.open('eml-shared'),ks=await c.keys(),items=[];
-    for(const k of ks){const r=await c.match(k);items.push({buf:await r.arrayBuffer(),name:decodeURIComponent(r.headers.get('x-name')||'shared.eml')});await c.delete(k)}
-    history.replaceState(null,'',location.pathname);if(items.length)addBufs(items)}}catch(e){}
-  try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai|claudeusercontent/.test(location.host))navigator.serviceWorker.register('sw.js')}catch(e){}
-})();
-}
-</script>
+<section class="band alt final"><div class="wrap">
+  <h2 class="h2">Ready when you are.</h2>
+  <p class="sub" style="margin-inline:auto">No sign-up, no download. It opens with sample emails so you can look around first.</p>
+  <div class="cta"><a class="btn" href="app.html">Open MailPeek</a><a class="btn ghost" href="faq.html">Read the FAQ</a></div>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap">
+  <div class="fgrid">
+    <div><a class="logo" href="./"><img src="icons/icon-192.png" alt="" width="30" height="30">MailPeek</a><p>Open any email file in a private mailbox, right in your browser. Free and open source.</p></div>
+    <div><h4>Product</h4><a href="app.html">Open the app</a><a href="formats.html">Supported formats</a><a href="faq.html">FAQ</a><a href="https://github.com/shahemtiaj/mailpeek" rel="noopener">Source code</a></div>
+    <div><h4>Legal</h4><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="https://github.com/shahemtiaj/mailpeek/blob/main/LICENSE" rel="noopener">MIT License</a></div>
+    <div><h4>Help</h4><a href="contact.html">Contact</a><a href="https://github.com/shahemtiaj/mailpeek/issues" rel="noopener">Report a problem</a><a href="https://shahemtiaj.com" rel="noopener">shahemtiaj.com</a></div>
+  </div>
+  <div class="copy"><span>© 2026 Shah Emtiaj</span><span>Your emails never leave your device.</span></div>
+</div></footer>
+<script>{const b=document.getElementById('menuB'),n=document.getElementById('nav');b.onclick=()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)}}</script>
 </body>
 </html>

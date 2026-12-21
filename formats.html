@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Supported formats: .eml, .msg, .pst, .ost, .olm, .mbox and more | MailPeek</title>
+<meta name="description" content="Every email format MailPeek opens, where each one comes from, and how to export it from Gmail, Outlook, Apple Mail and Thunderbird.">
+<link rel="canonical" href="https://shahemtiaj.github.io/mailpeek/formats.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Supported formats: .eml, .msg, .pst, .ost, .olm, .mbox and more | MailPeek">
+<meta property="og:description" content="Every email format MailPeek opens, where each one comes from, and how to export it from Gmail, Outlook, Apple Mail and Thunderbird.">
+<meta property="og:url" content="https://shahemtiaj.github.io/mailpeek/formats.html">
+<meta property="og:image" content="https://shahemtiaj.github.io/mailpeek/docs/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="logo" href="./"><img src="icons/icon-192.png" alt="" width="30" height="30">MailPeek</a>
+  <nav class="nav" id="nav" aria-label="Main"><a href="formats.html" aria-current=page>Formats</a><a href="faq.html">FAQ</a><a href="privacy.html">Privacy</a><a href="https://github.com/shahemtiaj/mailpeek" rel=noopener>GitHub</a></nav>
+  <a class="btn sm" href="app.html">Open MailPeek</a>
+  <button class="menu" id="menuB" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></header>
+<main id="main">
+<div class="page"><div class="wide">
+<h1 style="font-size:clamp(34px,5vw,48px);letter-spacing:-.025em;margin:0 0 10px">Supported formats</h1>
+<p class="meta" style="color:var(--mute);font-size:19px;max-width:700px;margin:0 0 26px">MailPeek opens 35+ email formats. Anything that isn't a single email (a PST, a CSV, a PDF) is converted to standard .eml, so you can save it and open it in any mail app.</p>
+<nav class="scroll" aria-label="Sections"><a href="#single">Single emails</a><a href="#whole">Whole mailboxes</a><a href="#outlook">Outlook data files</a><a href="#archives">Archives</a><a href="#saved">Saved and exported emails</a></nav>
+<h2 id="single">Single emails</h2><div class="fmt"><article><h3><code>.eml</code> Standard email file</h3><p>Gmail: open an email, ⋮ menu → <b>Download message</b>. Thunderbird: <b>File → Save As</b>. Outlook on the web: … → <b>Download</b>.</p></article><article><h3><code>.msg</code> Outlook message</h3><p>Outlook for Windows: drag an email to your desktop, or <b>File → Save As</b>. MailPeek reads HTML, plain-text and RTF messages, attachments and attached emails.</p></article><article><h3><code>.emlx</code> Apple Mail message</h3><p>Stored inside <b>~/Library/Mail</b> on a Mac. Drop single files or the whole folder.</p></article><article><h3><code>.mht</code> <code>.mhtml</code> Web archive</h3><p>Saved web pages and exports from Word or old Internet Explorer. They use the same structure as an email.</p></article><article><h3><code>.mime</code> <code>.mim</code> <code>.rfc822</code> Other names for .eml</h3><p>Some systems and mail servers use these extensions. They open exactly like .eml.</p></article><article><h3><code>winmail.dat</code> Outlook "mystery" attachment</h3><p>Sent by Outlook when it uses its own rich-text format. MailPeek unpacks the real files inside. Also <code>.tnef</code>.</p></article></div><h2 id="whole">Whole mailboxes</h2><div class="fmt"><article><h3><code>.mbox</code> <code>.mbx</code> Mailbox file</h3><p>Gmail: <b>Google Takeout → Mail</b>. Apple Mail: <b>Mailbox → Export Mailbox</b> (drop the exported folder). Thunderbird: ImportExportTools add-on.</p></article><article><h3><code>.mboxrd</code> <code>.mboxo</code> <code>.mboxcl</code> <code>.mboxcl2</code> mbox variants</h3><p>Used by Unix mail tools and servers. Each variant escapes "From" lines differently; MailPeek reads all four correctly, including Content-Length based files.</p></article><article><h3><code>Maildir</code> <code>.maildir</code> <code>.mdir</code> Linux mail folder</h3><p>Used by Dovecot, Postfix and many servers. Drop the folder (with <code>cur</code>, <code>new</code> and subfolders) or a .zip of it. Read and flagged states are kept.</p></article></div><h2 id="outlook">Outlook data files</h2><div class="fmt"><article><h3><code>.pst</code> Outlook data file</h3><p>Outlook for Windows: <b>File → Open &amp; Export → Import/Export → Export to a file → Outlook Data File</b>. The whole folder tree appears in MailPeek.</p></article><article><h3><code>.ost</code> Outlook offline file</h3><p>The local copy Outlook keeps of an Exchange or Outlook.com account. Useful when the account is gone but the computer is not.</p></article><article><h3><code>.olm</code> Outlook for Mac archive</h3><p>Outlook for Mac: <b>Tools → Export</b>. Folders and attachments are kept.</p></article></div><h2 id="archives">Archives</h2><div class="fmt"><article><h3><code>.zip</code> <code>.7z</code> <code>.rar</code> Compressed archives</h3><p>Any of the formats on this page, zipped up. Folders inside the archive become folders in MailPeek.</p></article><article><h3><code>.tar</code> <code>.tar.gz</code> <code>.tgz</code> <code>.gz</code> Unix archives</h3><p>Typical for server backups, such as a gzipped .mbox or a tarred Maildir.</p></article><article><h3><code>.uue</code> uuencoded file</h3><p>An older way to send files as text. MailPeek also decodes uuencoded attachments inside emails.</p></article></div><h2 id="saved">Saved and exported emails</h2><div class="fmt"><article><h3><code>.pdf</code> Printed emails</h3><p>"Print → Save as PDF" from any mail app. MailPeek reads the sender, date and subject from the page and shows the PDF.</p></article><article><h3><code>.html</code> <code>.htm</code> Saved as web page</h3><p>Outlook: <b>File → Save As → HTML</b>. Header lines like From, Sent and Subject are picked up.</p></article><article><h3><code>.txt</code> Saved as text</h3><p>Outlook <b>Save As → Text Only</b>, or a raw email saved as text.</p></article><article><h3><code>.csv</code> Spreadsheet export</h3><p>Outlook <b>Export to a file → Comma Separated Values</b> and most other tools. Columns like Subject, From, To, Date and Body are recognised.</p></article><article><h3><code>.json</code> Data export</h3><p>Gmail API, Microsoft Graph and generic JSON exports, including NDJSON (one email per line).</p></article><article><h3><code>.xml</code> XML export</h3><p>Email exports from archiving and e-discovery tools, plus Outlook for Mac message files.</p></article></div>
+<h2>Not supported yet</h2>
+<p>Password-protected archives and PST files, encrypted S/MIME or PGP messages, and Lotus Notes .nsf. <a href="contact.html">Ask for a format</a> and it goes on the list.</p>
+<p><a class="btn" href="app.html">Open MailPeek</a></p>
+</div></div>
+</main>
+<footer class="foot"><div class="wrap">
+  <div class="fgrid">
+    <div><a class="logo" href="./"><img src="icons/icon-192.png" alt="" width="30" height="30">MailPeek</a><p>Open any email file in a private mailbox, right in your browser. Free and open source.</p></div>
+    <div><h4>Product</h4><a href="app.html">Open the app</a><a href="formats.html">Supported formats</a><a href="faq.html">FAQ</a><a href="https://github.com/shahemtiaj/mailpeek" rel="noopener">Source code</a></div>
+    <div><h4>Legal</h4><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="https://github.com/shahemtiaj/mailpeek/blob/main/LICENSE" rel="noopener">MIT License</a></div>
+    <div><h4>Help</h4><a href="contact.html">Contact</a><a href="https://github.com/shahemtiaj/mailpeek/issues" rel="noopener">Report a problem</a><a href="https://shahemtiaj.com" rel="noopener">shahemtiaj.com</a></div>
+  </div>
+  <div class="copy"><span>© 2026 Shah Emtiaj</span><span>Your emails never leave your device.</span></div>
+</div></footer>
+<script>{const b=document.getElementById('menuB'),n=document.getElementById('nav');b.onclick=()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)}}</script>
+</body>
+</html>

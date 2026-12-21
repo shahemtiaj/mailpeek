@@ -62,7 +62,7 @@ Legend: ✅ shipped in v2 · 🔜 next (v2.1) · 🗓 later (v3)
 
 ## 5. Reach
 
-- 🔜 Landing section for first-time visitors (what it does, privacy promise, "Try with sample emails")
+- ✅ Website: home page, Formats, FAQ, Privacy Policy, Terms of Use, Contact, 404, sitemap and social preview image
 - 🔜 SEO pages: "open .msg file online", "eml viewer", "winmail.dat opener", each a real working page
 - 🔜 Custom domain (e.g. `mail.shahemtiaj.com`). This also unlocks the Android Play Store fast-track (see ANDROID-PLAN.md)
 - 🗓 Chrome extension: "Open .eml attachments from Gmail in MailPeek"

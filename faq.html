@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>FAQ | MailPeek</title>
+<meta name="description" content="Answers about MailPeek: privacy, supported formats, file sizes, storage, converting .msg and .pst to .eml, offline use and more.">
+<link rel="canonical" href="https://shahemtiaj.github.io/mailpeek/faq.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FAQ | MailPeek">
+<meta property="og:description" content="Answers about MailPeek: privacy, supported formats, file sizes, storage, converting .msg and .pst to .eml, offline use and more.">
+<meta property="og:url" content="https://shahemtiaj.github.io/mailpeek/faq.html">
+<meta property="og:image" content="https://shahemtiaj.github.io/mailpeek/docs/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="logo" href="./"><img src="icons/icon-192.png" alt="" width="30" height="30">MailPeek</a>
+  <nav class="nav" id="nav" aria-label="Main"><a href="formats.html">Formats</a><a href="faq.html" aria-current=page>FAQ</a><a href="privacy.html">Privacy</a><a href="https://github.com/shahemtiaj/mailpeek" rel=noopener>GitHub</a></nav>
+  <a class="btn sm" href="app.html">Open MailPeek</a>
+  <button class="menu" id="menuB" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></header>
+<main id="main">
+<div class="page"><div class="doc"><h1>Frequently asked questions</h1><p class="meta">Can't find your answer? <a href="contact.html">Get in touch</a>.</p><details class="q"><summary>Is MailPeek really private?</summary><div><p>Yes. MailPeek is a page that runs entirely in your browser. Your files are read on your own device and are never uploaded, because there is no server to upload them to. There are no accounts, analytics, cookies or ads.</p><p>Because it is open source, anyone can <a href="https://github.com/shahemtiaj/mailpeek">check the code</a>.</p></div></details><details class="q"><summary>Is it free?</summary><div><p>Yes, completely, with no limits. It is open source under the MIT license.</p></div></details><details class="q"><summary>Which files can I open?</summary><div><p>Single emails (.eml, .msg, .emlx, .mht), mailboxes (.mbox and its variants, Maildir), Outlook data files (.pst, .ost, .olm), winmail.dat, archives (.zip, .7z, .rar, .tar.gz) and exports (.pdf, .html, .txt, .csv, .json, .xml). See <a href="formats.html">all formats</a>.</p></div></details><details class="q"><summary>How big can my files be?</summary><div><p>MailPeek has no limit of its own; it depends on your device's memory. Files of several hundred megabytes open fine on a normal laptop. Very large files (over 1–2 GB) may not open in some browsers. Splitting them, for example exporting one folder at a time, helps.</p></div></details><details class="q"><summary>Where are my emails stored?</summary><div><p>In your browser's own storage (IndexedDB) on this device, so they are still there next time. Nobody else can see them. Use <b>Clear mailbox</b> in the sidebar to remove them, or clear this site's data in your browser settings.</p></div></details><details class="q"><summary>Why are some pictures missing?</summary><div><p>Many emails load pictures from the sender's server. Those pictures can tell the sender you opened the email, so MailPeek blocks them until you click <b>Load pictures</b> or choose <b>Always from this sender</b>. Pictures included inside the email always show.</p></div></details><details class="q"><summary>Can I convert .msg or .pst to .eml?</summary><div><p>Yes. Open the file, then use the <b>Save</b> button on any email. To save many at once, select them (⌘ or Ctrl-click, or <b>Select messages</b> in the ⋯ menu) and choose <b>.zip</b>.</p></div></details><details class="q"><summary>Can I reply to an email?</summary><div><p>Reply and Forward open your own mail app with the message quoted. MailPeek itself never sends email.</p></div></details><details class="q"><summary>Does it work offline and on my phone?</summary><div><p>Yes. After your first visit it works offline. You can install it from your browser menu (Install app or Add to Home Screen). On Android, an installed MailPeek appears in the share sheet, so you can share an email file from WhatsApp, Gmail or Files straight into it.</p></div></details><details class="q"><summary>My file won't open. What can I do?</summary><div><p>Password-protected archives and PST files, and encrypted messages, aren't supported yet. For anything else, please <a href="contact.html">report it</a> and say which program created the file. Please don't attach private emails to a public report.</p></div></details><details class="q"><summary>Who made MailPeek?</summary><div><p>MailPeek is made by <a href="https://shahemtiaj.com">Shah Emtiaj</a>, an independent developer.</p></div></details></div></div>
+</main>
+<footer class="foot"><div class="wrap">
+  <div class="fgrid">
+    <div><a class="logo" href="./"><img src="icons/icon-192.png" alt="" width="30" height="30">MailPeek</a><p>Open any email file in a private mailbox, right in your browser. Free and open source.</p></div>
+    <div><h4>Product</h4><a href="app.html">Open the app</a><a href="formats.html">Supported formats</a><a href="faq.html">FAQ</a><a href="https://github.com/shahemtiaj/mailpeek" rel="noopener">Source code</a></div>
+    <div><h4>Legal</h4><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="https://github.com/shahemtiaj/mailpeek/blob/main/LICENSE" rel="noopener">MIT License</a></div>
+    <div><h4>Help</h4><a href="contact.html">Contact</a><a href="https://github.com/shahemtiaj/mailpeek/issues" rel="noopener">Report a problem</a><a href="https://shahemtiaj.com" rel="noopener">shahemtiaj.com</a></div>
+  </div>
+  <div class="copy"><span>© 2026 Shah Emtiaj</span><span>Your emails never leave your device.</span></div>
+</div></footer>
+<script>{const b=document.getElementById('menuB'),n=document.getElementById('nav');b.onclick=()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)}}</script>
+</body>
+</html>
