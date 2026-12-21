@@ -8,21 +8,25 @@ Nothing is uploaded: every file is read and kept on your own device.
 
 ![MailPeek on desktop](docs/screenshot.png)
 
-## Opens
+## Opens every email format
 
-| File | From |
+| Kind | Formats |
 | --- | --- |
-| `.eml` | Gmail, Thunderbird, most mail apps |
-| `.msg` | Microsoft Outlook (HTML, plain-text and RTF messages, attachments, attached messages) |
-| `.emlx` | Apple Mail |
-| `.mbox` | Gmail Takeout, Thunderbird, Apple Mail exports |
-| `.mht` / `.mhtml` | Saved web pages and Word/IE exports |
-| `winmail.dat` | Outlook's "mystery attachment" (TNEF), unpacked into the real files |
-| `.ics` / `.vcf` inside emails | Shown as invite and contact cards |
+| Single emails | `.eml` `.emlx` (Apple Mail) `.msg` (Outlook) `.mime` `.mim` `.rfc822` `.mht` `.mhtml` |
+| Mailboxes | `.mbox` `.mbx` `.mboxrd` `.mboxo` `.mboxcl` `.mboxcl2`, **Maildir** folders (`.maildir`, `.mdir`, `cur/` `new/`, with read/flag state and subfolders) |
+| Outlook | `.pst` and `.ost` data files (whole folder tree), `.olm` (Outlook for Mac), `.msg`, `winmail.dat` (TNEF) |
+| Archives | `.zip` `.tar` `.tar.gz` `.tgz` `.gz` `.7z` `.rar` `.uue` (folders inside become mailbox folders) |
+| Exports & saves | `.pdf` (printed emails become real messages), `.html` `.htm` `.txt` (Outlook "Save as"), `.csv` (Outlook/Gmail exports), `.json` (Gmail API, Microsoft Graph, generic), `.xml` |
+
+Anything that isn't one email (a PST, a CSV export, a PDF) is converted into standard `.eml`, so **Save** gives you a real `.eml` file: MailPeek doubles as a converter.
+An archive with no emails inside opens as a "file bundle" so you can still browse its files.
 
 ## Features
 
-- **Three-pane mailbox** like Apple Mail: mailboxes, message list, reading pane. Works on phones too.
+- **Three-pane mailbox** like Apple Mail: mailboxes, folders, people, message list and reading pane. Works on phones too.
+- **Fast with huge mailboxes:** files are read by a background worker, and the list only draws what's on screen (10,000 emails import in ~2 seconds and scroll smoothly).
+- **Date headers, multi-select and bulk actions:** select with ⌘/Ctrl-click, Shift-click or *Select*, then mark read, star, remove or export as `.zip` / `.csv`.
+- **Delivery path:** every server hop from the `Received` headers, with delays and encryption, plus one-click *Unsubscribe* for newsletters.
 - **Conversations:** replies are grouped into threads with stacked message cards (can be turned off).
 - **Real email rendering:** HTML emails, inline images, any charset and encoded headers (Bangla, Arabic, Chinese, accents…).
 - **Attachments:** preview images, PDFs, text, CSV, audio and video, save any file, or **save all as .zip**. Attached emails open as their own messages.
@@ -49,7 +53,7 @@ Nothing is uploaded: every file is read and kept on your own device.
 
 ## Run it locally
 
-No build step and no dependencies. It's plain HTML, CSS and JavaScript.
+No build step. It's plain HTML, CSS and JavaScript; the three libraries in `vendor/` are prebuilt and load only when a file needs them.
 
 ```bash
 git clone https://github.com/shahemtiaj/mailpeek.git
@@ -67,6 +71,9 @@ Settings → Pages → *Deploy from a branch* → `main` / root. The `.nojekyll`
 
 ```
 index.html             the whole app
+parser.js              the email engine (all formats), shared by page and worker
+parser-worker.js       background reader
+vendor/                pst.js (.pst/.ost), libarchive (.7z/.rar), pdf.js (.pdf), loaded only when needed
 sw.js                  offline cache + Android share target
 manifest.webmanifest   install info, file handler, share target
 icons/                 app icons
@@ -81,4 +88,4 @@ See [WEB-PLAN.md](WEB-PLAN.md) for the web roadmap (Web Worker parsing, virtual 
 
 ## License
 
-MIT © [Shah Emtiaj](https://shahemtiaj.com)
+MIT © [Shah Emtiaj](https://shahemtiaj.com). Bundled libraries keep their own licenses, see [vendor/NOTICE.md](vendor/NOTICE.md).
