@@ -1,6 +1,6 @@
 // MailPeek service worker: offline app shell + Android share target.
-const CACHE = 'mailpeek-v2';
-const SHELL = ['./', 'index.html', 'parser.js', 'parser-worker.js', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png'];
+const CACHE = 'mailpeek-v3';
+const SHELL = ['./', 'index.html', 'app.html', 'site.css', 'fonts.css', 'vendor/fonts/inter-400.woff2', 'vendor/fonts/inter-600.woff2', 'parser.js', 'parser-worker.js', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -26,7 +26,7 @@ self.addEventListener('fetch', e => {
         await cache.put(`shared/${Date.now()}-${i++}`,
           new Response(f, { headers: { 'x-name': encodeURIComponent(f.name || 'shared.eml') } }));
       }
-      return Response.redirect('./?shared=1', 303);
+      return Response.redirect('./app.html?shared=1', 303);
     })());
     return;
   }
@@ -37,7 +37,7 @@ self.addEventListener('fetch', e => {
   if (url.origin === location.origin) {
     e.respondWith(fetch(e.request)
       .then(r => { const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); return r; })
-      .catch(() => caches.match(e.request).then(r => r || caches.match('index.html'))));
+      .catch(() => caches.match(e.request).then(r => r || caches.match(url.pathname.endsWith('app.html')?'app.html':'index.html'))));
     return;
   }
 

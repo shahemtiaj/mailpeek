@@ -3,7 +3,7 @@
   "short_name": "MailPeek",
   "description": "Open any email file (.eml, .msg, .emlx, .mbox, .mht, winmail.dat) in a private mailbox. Nothing is uploaded.",
   "id": "./",
-  "start_url": "./",
+  "start_url": "./app.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f2f2f7",
@@ -37,7 +37,7 @@
   ],
   "file_handlers": [
     {
-      "action": "./",
+      "action": "./app.html",
       "accept": {
         "message/rfc822": [
           ".eml",

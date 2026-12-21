@@ -4,7 +4,7 @@
 `.eml` · `.msg` · `.emlx` · `.mbox` · `.mht` · `winmail.dat`, with more formats on the way.
 Nothing is uploaded: every file is read and kept on your own device.
 
-**Live:** https://shahemtiaj.github.io/mailpeek/
+**Website:** https://shahemtiaj.github.io/mailpeek/ · **Open the app:** https://shahemtiaj.github.io/mailpeek/app.html
 
 ![MailPeek on desktop](docs/screenshot.png)
 
@@ -61,7 +61,7 @@ cd mailpeek
 python3 -m http.server 8000   # then open http://localhost:8000
 ```
 
-Opening `index.html` directly also works, but install/offline needs `http(s)://`.
+Opening `app.html` directly also works, but install/offline needs `http(s)://`.
 
 ## Deploy on GitHub Pages
 
@@ -70,7 +70,11 @@ Settings → Pages → *Deploy from a branch* → `main` / root. The `.nojekyll`
 ## Files
 
 ```
-index.html             the whole app
+index.html             home page
+app.html               the app
+formats.html faq.html privacy.html terms.html contact.html 404.html   website pages
+site.css fonts.css     website styles + self-hosted Inter font
+tools/build_site.py    regenerates the website pages from one template
 parser.js              the email engine (all formats), shared by page and worker
 parser-worker.js       background reader
 vendor/                pst.js (.pst/.ost), libarchive (.7z/.rar), pdf.js (.pdf), loaded only when needed

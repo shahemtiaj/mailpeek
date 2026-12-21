@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Contact | MailPeek</title>
+<meta name="description" content="Report a bug, request an email format, suggest an idea or contact the developer of MailPeek.">
+<link rel="canonical" href="https://shahemtiaj.github.io/mailpeek/contact.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Contact | MailPeek">
+<meta property="og:description" content="Report a bug, request an email format, suggest an idea or contact the developer of MailPeek.">
+<meta property="og:url" content="https://shahemtiaj.github.io/mailpeek/contact.html">
+<meta property="og:image" content="https://shahemtiaj.github.io/mailpeek/docs/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="logo" href="./"><img src="icons/icon-192.png" alt="" width="30" height="30">MailPeek</a>
+  <nav class="nav" id="nav" aria-label="Main"><a href="formats.html">Formats</a><a href="faq.html">FAQ</a><a href="privacy.html">Privacy</a><a href="https://github.com/shahemtiaj/mailpeek" rel=noopener>GitHub</a></nav>
+  <a class="btn sm" href="app.html">Open MailPeek</a>
+  <button class="menu" id="menuB" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></header>
+<main id="main">
+<div class="page"><div class="doc">
+<h1>Contact</h1>
+<p class="meta">Questions, bugs and format requests are all welcome.</p>
+<div class="cards">
+  <a href="https://github.com/shahemtiaj/mailpeek/issues/new?title=Bug%3A%20&amp;body=What%20happened%3F%0A%0AWhich%20file%20type%20and%20program%20made%20it%3F%0A%0ABrowser%20and%20device%3A%0A" rel="noopener"><b>Report a bug</b><span>Something didn't open or looked wrong.</span></a>
+  <a href="https://github.com/shahemtiaj/mailpeek/issues/new?title=Format%20request%3A%20&amp;body=Which%20format%20or%20extension%3F%0A%0AWhich%20program%20creates%20it%3F%0A" rel="noopener"><b>Request a format</b><span>A file type MailPeek doesn't open yet.</span></a>
+  <a href="https://github.com/shahemtiaj/mailpeek/issues/new?title=Idea%3A%20" rel="noopener"><b>Suggest an idea</b><span>A feature that would make MailPeek better.</span></a>
+  <a href="https://shahemtiaj.com" rel="noopener"><b>Contact the developer</b><span>Business, press or private questions, via shahemtiaj.com.</span></a>
+</div>
+
+<h2>Write a message</h2>
+<p>Fill this in and it opens a ready-to-post issue on GitHub (you'll need a free GitHub account). <b>Issues are public</b>, so don't include private emails, files or personal details.</p>
+<form class="cf" id="cf">
+  <label>Topic<select id="ct"><option>Bug</option><option>Format request</option><option>Idea</option><option>Question</option></select></label>
+  <label>Short title<input id="cs" required maxlength="120" placeholder="e.g. .msg from Outlook 2010 shows no body"></label>
+  <label>Details<textarea id="cm" required placeholder="What happened, which file type, which browser and device"></textarea></label>
+  <button class="btn" type="submit">Continue on GitHub</button>
+  <p class="note">Nothing is sent from this page. It only opens GitHub with your text filled in.</p>
+</form>
+
+<h2>Security issues</h2>
+<p>If you find a security problem, please report it privately through <a href="https://shahemtiaj.com">shahemtiaj.com</a> instead of a public issue.</p>
+</div></div>
+<script>{const f=document.getElementById('cf');f.addEventListener('submit',e=>{e.preventDefault();const t=document.getElementById('ct').value,s=document.getElementById('cs').value.trim(),m=document.getElementById('cm').value.trim();if(!s||!m)return;const u='https://github.com/shahemtiaj/mailpeek/issues/new?title='+encodeURIComponent(t+': '+s)+'&body='+encodeURIComponent(m+'\n\n---\nSent from the MailPeek contact page');location.href=u})}</script>
+</main>
+<footer class="foot"><div class="wrap">
+  <div class="fgrid">
+    <div><a class="logo" href="./"><img src="icons/icon-192.png" alt="" width="30" height="30">MailPeek</a><p>Open any email file in a private mailbox, right in your browser. Free and open source.</p></div>
+    <div><h4>Product</h4><a href="app.html">Open the app</a><a href="formats.html">Supported formats</a><a href="faq.html">FAQ</a><a href="https://github.com/shahemtiaj/mailpeek" rel="noopener">Source code</a></div>
+    <div><h4>Legal</h4><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="https://github.com/shahemtiaj/mailpeek/blob/main/LICENSE" rel="noopener">MIT License</a></div>
+    <div><h4>Help</h4><a href="contact.html">Contact</a><a href="https://github.com/shahemtiaj/mailpeek/issues" rel="noopener">Report a problem</a><a href="https://shahemtiaj.com" rel="noopener">shahemtiaj.com</a></div>
+  </div>
+  <div class="copy"><span>© 2026 Shah Emtiaj</span><span>Your emails never leave your device.</span></div>
+</div></footer>
+<script>{const b=document.getElementById('menuB'),n=document.getElementById('nav');b.onclick=()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)}}</script>
+</body>
+</html>
